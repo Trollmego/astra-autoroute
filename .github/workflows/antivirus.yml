@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/antivirus.yml', 'skills/**', 'Install-Windows.cmd']
+    paths: ['.github/workflows/antivirus.yml', 'skills/**', '*.cmd', '*.command', 'manage.py', 'tools/package.py', 'CHANGELOG.md']
   release:
     types: [published]
 permissions:
@@ -24,7 +24,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == release ]]; then
             gh release download "$TAG" --pattern astra-autoroute.zip
           else
-            git archive --format=zip -o astra-autoroute.zip HEAD LICENSE Install-Windows.cmd README.md BENCHMARKS.md measurements.csv CONTRIBUTING.md assets guides skills
+            python3 tools/package.py astra-autoroute.zip
           fi
           unzip -t astra-autoroute.zip
           unzip -q astra-autoroute.zip -d unpacked

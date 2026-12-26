@@ -2,92 +2,233 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-$script_hash'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Routing history · Astra AutoRoute</title>
 <style>
-:root { color-scheme: light; --ink: #132f31; --muted: #4e676b; --line: #dbe4df; --accent: #027669; }
+:root {
+  color-scheme: light; --paper: #f3f6fb; --surface: #fff; --ink: #101930; --muted: #4a5d79;
+  --line: #dce3ed; --accent: #007769; --violet: #6655ad; --track: #e7eef4; --hover: #edf6f8;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark; --paper: #080f20; --surface: #141f36; --ink: #f5f7ff; --muted: #b0c0db;
+  --line: #2c3b58; --accent: #62efd0; --violet: #b8a5ff; --track: #293956; --hover: #1d304d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark; --paper: #080f20; --surface: #141f36; --ink: #f5f7ff; --muted: #b0c0db;
+    --line: #2c3b58; --accent: #62efd0; --violet: #b8a5ff; --track: #293956; --hover: #1d304d;
+  }
+}
 * { box-sizing: border-box }
-body { margin: 0; background: #f4f6f2; color: var(--ink); font: 16px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums }
-main { max-width: 1200px; margin: auto; padding: 28px clamp(14px, 4vw, 52px) }
-header, .brand, .title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem }
-header { padding-bottom: 18px; border-bottom: 1px solid var(--line) }
-.brand { font-weight: 750; letter-spacing: -.025em }
-.mark { background: var(--accent); color: #fff; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50% }
-small, p, footer { color: var(--muted); font-size: .86rem; margin: 0 }
-.title { margin: 26px 0 22px }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums }
+main { max-width: 1260px; margin: auto; padding: 22px clamp(14px, 4vw, 52px) }
+header, .brand, .title, .heading, .filters, .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem }
+header, .title, .heading { justify-content: space-between }
+header { padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+.brand { font-size: 1.1rem; font-weight: 700; letter-spacing: -.04em }
+.brand svg { background: #101930; border-radius: 9px; padding: 5px }
+small, p, footer, label { color: var(--muted); font-size: .87rem; margin: 0 }
+label { font-weight: 550 }
+.title { margin: 22px 0 18px }
 h1, h2 { margin: 0; letter-spacing: -.04em; line-height: 1.2 }
-h1 { font-size: clamp(2rem, 4vw, 2.8rem) }
-h2 { font-size: 1.23rem; letter-spacing: -.02em; margin-bottom: .35rem }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px }
-section { min-width: 0; padding: clamp(16px, 2.6vw, 26px); border: 1px solid var(--line); background: white; border-radius: 18px }
-.hero { color: white; background: #103e40; border-color: transparent }
-.hero p, .hero small { color: #bfe4dc }
-.hero strong { display: block; color: #a4f3c5; font-size: clamp(2.25rem, 5vw, 3.45rem); letter-spacing: -.05em; overflow-wrap: anywhere }
-.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 0 }
-.metrics b { font-size: 1.24rem; display: block; overflow-wrap: anywhere }
-.summary .metrics { margin: 0 0 1rem; gap: .9rem }
-.summary b { font-size: 1.8rem; line-height: 1.25; margin-top: .15em }
-.bar { display: grid; grid-template-columns: 6rem minmax(2rem, 1fr) auto; align-items: center; gap: .8rem; font-size: .9rem; margin-top: .85rem }
-meter { height: .7rem; width: 100%; appearance: none; background: #e9f0ed; border: none; border-radius: 100px }
-meter::-webkit-meter-bar { border: none; border-radius: 100px; background: #e9f0ed }
-meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 100px }
-meter::-moz-meter-bar { background: var(--accent); border-radius: 100px }
-.profile { --accent: #5663ad }
-.profile .bar { margin-top: 1.25rem }
-.scroll { overflow: auto; max-height: 23rem; margin-top: 1rem }
-table { border-spacing: 0; width: 100%; font-size: .87rem; text-align: right }
-th, td { padding: 11px 7px; border-bottom: 1px solid var(--line); white-space: nowrap }
-th { position: sticky; top: 0; color: var(--muted); background: #f4f7f5; font-size: .8rem }
+h1 { font-size: clamp(1.9rem, 4vw, 2.5rem) }
+h2 { font-size: 1.2rem; letter-spacing: -.025em }
+h2 + p, .heading + p { margin-top: .35rem }
+select, input, button, .switch label {
+  font: 500 .88rem/1.4 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; min-height: 38px; min-width: 0;
+}
+button, select, .switch label { cursor: pointer }
+button:hover, select:hover, input:hover { border-color: var(--accent) }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible, .switch input:focus-visible + label { outline: 3px solid var(--violet); outline-offset: 3px }
+.grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; margin-bottom: 16px }
+section { min-width: 0; padding: clamp(16px, 2.2vw, 24px); border: 1px solid var(--line); background: var(--surface); border-radius: 15px }
+.wide { grid-column: 1 / -1 }
+.hero { background: #101930; color: white; border-color: #2c3b58; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem }
+.hero p, .hero small { color: #c4d1eb }
+.hero strong { display: block; color: #62efd0; font-size: clamp(2rem, 4.1vw, 3.35rem); letter-spacing: -.05em; overflow-wrap: anywhere }
+.usage, .metrics, .distribution { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.usage b, .metrics b { font-size: 1.35rem; display: block; overflow-wrap: anywhere }
+.compare { border-top: 1px solid #334365; padding-top: .85rem }
+.compare h2 { font-size: 1rem; color: #b8a5ff; margin-bottom: .35rem }
+.compare code { color: white; font-size: .82rem }
+.metrics { grid-template-columns: repeat(4, 1fr); margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line) }
+.metrics b { font-size: 1.7rem; line-height: 1.35 }
+.distribution { gap: 6% }
+.bar { display: grid; grid-template-columns: 5.5rem minmax(1rem, 1fr) auto 3.5rem; align-items: center; gap: .55rem; font-size: .9rem; margin-top: .7rem }
+.bar small { text-align: right }
+meter { display: block; height: .72rem; width: 100%; appearance: none; background: var(--track); border: none; border-radius: 3px }
+meter::-webkit-meter-bar { border: none; border-radius: 3px; background: var(--track) }
+meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 3px }
+meter::-moz-meter-bar { background: var(--accent); border-radius: 3px }
+.profile { --accent: var(--violet) }
+.profile .bar { margin-top: 1.16rem }
+.switch { display: flex; border-radius: 8px; padding: 3px; background: var(--paper) }
+.switch input { position: absolute; inline-size: 1px; block-size: 1px; min-height: 0; padding: 0; opacity: 0 }
+.switch label { color: var(--muted); border-color: transparent; background: none; padding: 6px 10px; min-height: 32px }
+.switch input:checked + label { background: var(--surface); border-color: var(--line); color: var(--accent); font-weight: 650 }
+.trend .panel { display: none }
+.trend:has(#day:checked) .daily, .trend:has(#week:checked) .weekly, .trend:has(#month:checked) .monthly { display: block }
+@supports not selector(:has(input)) { .trend .panel { display: block } .switch { display: none } }
+.scroll { overflow: auto; max-height: 21rem; margin-top: .9rem; scrollbar-color: var(--muted) var(--paper) }
+.trend .scroll { max-height: 16.6rem }
+.trend td:nth-child(4) { width: 100%; min-width: 6.5rem }
+.trend td:last-child { font-weight: 650 }
+table { border-spacing: 0; width: 100%; font-size: .88rem; text-align: right }
+th, td { padding: 9px 8px; border-bottom: 1px solid var(--line); white-space: nowrap }
+th { position: sticky; top: 0; color: var(--muted); background: var(--paper); font-size: .82rem }
 th:first-child, td:first-child { text-align: left }
-footer { padding: 8px 2px 24px }
-footer p { margin-top: 5px }
-@media (max-width: 780px) { .grid { grid-template-columns: 1fr } .title { margin-top: 20px } }
+tbody tr:hover { background: var(--hover) }
+.filters { align-items: end; margin-top: 1rem }
+.filters label { display: grid; flex: 1 0 8rem; gap: .25rem }
+.filters label:first-child { flex-basis: 15rem }
+.filters input, .filters select { width: 100% }
+#download { color: var(--surface); background: var(--accent); border-color: var(--accent); font-weight: 650 }
+#matches { display: block; font-size: .88rem; margin-top: 1rem }
+#matches + .scroll { margin-top: .5rem }
+footer { padding: 4px 2px 24px }
+footer p { margin-top: 5px; max-width: 92ch }
+@media (max-width: 950px) {
+  .grid { grid-template-columns: minmax(0, 1fr) }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center }
+  .compare { grid-column: 1 / -1 }
+}
+@media (max-width: 680px) {
+  .distribution, .hero { grid-template-columns: minmax(0, 1fr); gap: 1.25rem }
+  .metrics { grid-template-columns: 1fr 1fr }
+  .controls small { display: none }
+  .switch label { padding-inline: 7px }
+}
+@media (max-width: 510px) {
+  .trend tr {
+    display: grid; grid-template-columns: 1.5fr 1fr 1.35fr 1.2fr;
+    border-bottom: 1px solid var(--line); align-items: center;
+  }
+  .trend :is(th, td) { font-size: .76rem; padding: 6px 1px; border: 0 }
+  .trend thead { position: sticky; top: 0; z-index: 1; background: var(--paper) }
+  .trend th { position: static }
+  .trend td:nth-child(4) { grid-area: 2 / 1 / 3 / -1; padding-top: 0 }
+  .trend td:last-child { white-space: normal; overflow-wrap: anywhere }
+  .trend td[colspan] { grid-column: 1 / -1 }
+}
+@media screen and (max-width: 560px) {
+  #history thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  #history tr { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); border-bottom: 1px solid var(--line); padding: 6px 0 }
+  #history td { grid-column: span 2; border: 0; padding: 4px 2px; font-size: .83rem; white-space: normal; overflow-wrap: anywhere; text-align: left }
+  #history td:nth-child(-n+2) { grid-column: span 3; font-weight: 650 }
+  #history td:nth-child(2) { text-align: right }
+  #history td:nth-child(3)::before { content: "Effort" }
+  #history td:nth-child(4)::before { content: "Profile" }
+  #history td:nth-child(5)::before { content: "Worker target" }
+  #history td::before { display: block; color: var(--muted); font-size: .76rem }
+  #history td[colspan] { grid-column: 1 / -1 }
+}
 @media print {
-  body { background: white }
+  :root[data-theme], :root:not([data-theme]) { --ink: black; --paper: white; --surface: white; --muted: #444; --accent: #075e5d; --line: #aaa; color-scheme: light }
   main { padding: 0 }
   .grid { display: block }
-  section { margin-bottom: 12px; break-inside: avoid }
-  .hero, .hero strong, .hero small, .hero p { background: white; color: black }
-  .scroll { max-height: none; overflow: visible }
+  section { margin-bottom: 12px }
+  .hero, .hero * { background: white; color: black !important }
+  .filters, .controls, button { display: none }
+  .scroll, .trend .scroll { max-height: none; overflow: visible }
   th { position: static }
 }
 </style>
 <main>
   <header>
-    <div class="brand"><span class="mark" aria-hidden="true">↗</span> Astra AutoRoute</div>
-    <small>Local report · Offline</small>
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 28 28" aria-hidden="true">
+        <g fill="none" stroke-linecap="round" stroke-width="2.5">
+          <path d="M3 9H9C15 9 14 4 21 4H25" stroke="#62efd0"/>
+          <path d="M3 14H25" stroke="#b8a5ff"/>
+          <path d="M3 19H9C15 19 14 24 21 24H25" stroke="#ffb477"/>
+        </g>
+      </svg>
+      Astra AutoRoute
+    </div>
+    <div class="controls">
+      <small>Offline report</small>
+      <label hidden data-enhance>Theme
+        <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+    </div>
   </header>
   <div class="title"><h1>Routing history</h1><small>$window</small></div>
   <div class="grid">
     <section class="hero">
-      <h2>Recorded tokens</h2>
-      <strong>$total_tokens</strong>
-      <p>Across $sessions active sessions, including $worker_sessions worker sessions.</p>
-      <div class="metrics">
+      <div>
+        <h2>Recorded tokens</h2>
+        <strong>$total_tokens</strong>
+        <p>Across $sessions active $session_label, including $worker_sessions worker $worker_label.</p>
+      </div>
+      <div class="usage">
         <div><small>Input</small><b>$input_tokens</b><small>$cached_input_tokens cached</small></div>
         <div><small>Output</small><b>$output_tokens</b><small>$reasoning_output_tokens reasoning</small></div>
       </div>
+      <div class="compare">
+        <h2>Token savings estimate</h2>
+        $comparison
+      </div>
     </section>
-    <section class="summary" aria-label="Routing summary">
+    <section class="trend">
+      <div class="heading">
+        <h2>Token usage</h2>
+        <div class="switch" role="group" aria-label="Group activity by period">
+          <input type="radio" name="period" id="day" checked><label for="day">Daily</label>
+          <input type="radio" name="period" id="week"><label for="week">Weekly</label>
+          <input type="radio" name="period" id="month"><label for="month">Monthly</label>
+        </div>
+      </div>
+      <p>Active periods in UTC. Weeks start on Monday. Bars scale to each view’s peak.</p>
+      <div class="panel daily">$daily</div>
+      <div class="panel weekly">$weekly</div>
+      <div class="panel monthly">$monthly</div>
+    </section>
+    <section class="wide">
       <div class="metrics">
         <div><small>Initial routes</small><b>$routes</b></div>
         <div><small>Worker targets</small><b>$worker_targets</b></div>
         <div><small>Escalations</small><b>$escalations</b></div>
         <div><small>Worker sessions</small><b>$worker_sessions</b></div>
       </div>
-      <p>Routes and escalations come from assistant announcements. Worker sessions come from session metadata. A target alone does not confirm a launch.</p>
+      <div class="distribution">
+        <div>
+          <h2>Selected effort</h2>
+          <p>Share of initial route announcements.</p>
+          $levels
+        </div>
+        <div class="profile">
+          <h2>Routing profiles</h2>
+          <p>Unspecified means the opening did not identify a profile.</p>
+          $profiles
+        </div>
+      </div>
     </section>
-    <section>
-      <h2>Selected effort</h2>
-      <p>Share of initial route announcements.</p>
-      $levels
+    <section class="wide">
+      <div class="heading">
+        <h2>Task history</h2>
+        <button id="download" hidden data-enhance>Export filtered CSV</button>
+      </div>
+      <p>One row per announcement. Dates use UTC. Filters affect only this table and its export.</p>
+      <div class="filters" hidden data-enhance>
+        <label>Search history<input id="find" type="search" placeholder="Date, effort or profile" autocomplete="off" spellcheck="false"></label>
+        <label>Event<select data-column="1"><option value="">All events</option></select></label>
+        <label>Effort<select data-column="2"><option value="">All levels</option></select></label>
+        <label>Profile<select data-column="3"><option value="">All profiles</option></select></label>
+        <label>Worker target<select data-column="4"><option value="">All targets</option></select></label>
+        <button id="clear">Reset</button>
+      </div>
+      <output id="matches" aria-live="polite" hidden data-enhance></output>
+      <div class="scroll" tabindex="0" role="region" aria-label="Anonymous routing announcements">
+        <table id="history" aria-label="Task history" data-fields="$csv_fields">
+          <thead><tr><th>Date (UTC)</th><th>Event</th><th>Effort</th><th>Profile</th><th>Worker target</th></tr></thead>
+          <tbody>$history</tbody>
+        </table>
+      </div>
     </section>
-    <section class="profile">
-      <h2>Routing profiles</h2>
-      <p>Unspecified means the opening did not identify a profile.</p>
-      $profiles
-    </section>
-    <section>
+    <section class="wide">
       <h2>Usage by context</h2>
       <p>Token increases grouped by the latest recorded turn settings.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Token counts by context">
@@ -97,21 +238,72 @@ footer p { margin-top: 5px }
         </table>
       </div>
     </section>
-    <section>
-      <h2>Daily activity</h2>
-      <p>Dates use UTC. Only days with recorded activity appear.</p>
-      <div class="scroll" tabindex="0" role="region" aria-label="Historical activity">
-        <table aria-label="Daily activity in UTC">
-          <thead><tr><th>Date</th><th>Routes</th><th>Escalations</th><th>Tokens</th></tr></thead>
-          <tbody>$daily</tbody>
-        </table>
-      </div>
-    </section>
   </div>
   <footer>
     <b>Coverage</b>
     <p>$notes</p>
-    <p>Usage includes all selected sessions, even those without a routing announcement. Missing fields contribute zero. Cached and reasoning tokens are subsets of input and output. These records cannot establish billing, savings or task success.</p>
+    <p>Worker targets come from announcements. Session metadata identifies workers. These counts cannot confirm a specific launch. Usage includes selected sessions without announcements.</p>
+    <p>Cached input and reasoning output are subsets. Missing fields contribute zero. These logs cannot establish cost, task success or the effect of routing.</p>
   </footer>
 </main>
+<script type="text/javascript">
+"use strict";
+const byId = id => document.getElementById(id);
+const table = byId("history");
+const fields = table.dataset.fields.split(",");
+const historyRows = Array.from(table.tBodies[0].rows)
+  .filter(row => row.cells.length === fields.length)
+  .map(row => {
+    const cells = Array.from(row.cells, cell => cell.textContent);
+    return {row, cells, text: cells.join(" ").toLowerCase()};
+  });
+const filters = Array.from(document.querySelectorAll("select[data-column]"));
+const search = byId("find");
+const download = byId("download");
+const theme = byId("theme");
+function applyTheme() {
+  document.documentElement.dataset.theme = theme.value;
+}
+function applyFilters() {
+  const terms = search.value.toLowerCase().trim().split(/\s+/);
+  let count = 0;
+  for (const record of historyRows) {
+    const visible = terms.every(term => record.text.includes(term)) &&
+      filters.every(f => !f.value || record.cells[f.dataset.column] === f.value);
+    record.row.hidden = !visible;
+    if (visible) count++;
+  }
+  byId("matches").textContent = historyRows.length && !count ? "No matches. Reset the filters to see all announcements." :
+    count.toLocaleString() + " of " + historyRows.length.toLocaleString() + " announcements";
+  download.disabled = !count;
+}
+for (const filter of filters) {
+  const values = new Set(historyRows.map(item => item.cells[filter.dataset.column]));
+  values.forEach(value => filter.add(new Option(value, value)));
+  filter.addEventListener("change", applyFilters);
+}
+search.addEventListener("input", applyFilters);
+theme.addEventListener("change", applyTheme);
+byId("clear").addEventListener("click", () => {
+  for (const control of [...filters, search]) control.value = "";
+  applyFilters();
+  search.focus();
+});
+function csvCell(value) {
+  if (/^(?:[\t\r\n]|\s*[=+@-])/.test(value)) value = "'" + value;
+  return '"' + value.replace(/"/g, '""') + '"';
+}
+download.addEventListener("click", () => {
+  const rows = [fields, ...historyRows.filter(item => !item.row.hidden).map(item => item.cells)];
+  const content = rows.map(row => row.map(csvCell).join(",") + "\r\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob(content, {type: "text/csv;charset=utf-8"}));
+  link.download = "astra-routing-history.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+applyTheme();
+applyFilters();
+document.querySelectorAll("[data-enhance]").forEach(control => control.hidden = false);
+</script>
 </html>

@@ -1,5 +1,18 @@
 # Does a lower target save tokens?
 
+## Version 1.1.0 · December 26, 2026
+
+We repeated the three tasks below at requested Low with and without the full v1.1 skill pasted into the prompt. All six answers were correct. The full skill added **1,677 input tokens per request**. We found no savings in this test.
+
+| Three tasks | Input | Cached within input | Output | Correct |
+| --- | ---: | ---: | ---: | ---: |
+| Direct | 83,522 | 34,176 | 95 | 3/3 |
+| With v1.1 inline | 88,553 | 34,176 | 98 | 3/3 |
+
+[New measurements](measurements-1.1.csv). Same setup and limits as below. Both variants inherited local routing instructions. Direct ran first for tasks 1 and 3. No workers ran. This measures inline instruction overhead only.
+
+## Version 1.0.0
+
 **No savings in this small trial.** All nine answers were correct. Supplying the complete skill added 1,308 input tokens per request in this environment. The three direct High runs used three fewer output tokens in total than the direct Low runs.
 
 | Three tasks per variant | Input including cached | Cached subset | Output | Correct |

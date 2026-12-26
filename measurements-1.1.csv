@@ -1,0 +1,7 @@
+case,variant,input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens,correct
+1,direct,27834,11392,24,0,True
+2,direct,27840,11392,32,0,True
+3,direct,27848,11392,39,0,True
+1,skill,29511,11392,29,0,True
+2,skill,29517,11392,31,0,True
+3,skill,29525,11392,38,0,True

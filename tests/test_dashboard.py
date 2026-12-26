@@ -1,5 +1,9 @@
 """Exercise the CLI and parser with isolated, synthetic Codex records."""
 
+import base64
+import csv
+import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -141,6 +145,120 @@ class DashboardTests(unittest.TestCase):
             self.assertNotEqual(self.cli(*args).returncode, 0)
         self.assertEqual(path.read_bytes(), before)
         self.assertFalse((self.root / "index.html").exists())
+
+    def test_weekly_and_monthly_rollups_include_boundary_and_undated(self):
+        def on(event, timestamp):
+            event["timestamp"] = timestamp
+            return event
+
+        self.write(on(tokens(10), "2025-12-28T23:59:59Z"),  # Sunday
+                   on(tokens(40), "2025-12-31T23:30:00Z"),
+                   on(message(), "2026-01-01T01:15:00+02:00"),  # Dec 31 in UTC
+                   on(tokens(75), "2026-01-04T23:59:59Z"),
+                   on(tokens(95), "2026-01-05T00:00:00Z"),
+                   on(tokens(98), None))
+        report = dashboard.summarize([self.root])
+        weeks = {r["date"]: r["total_tokens"] for r in report["weekly"]}
+        months = {r["date"]: r["total_tokens"] for r in report["monthly"]}
+        self.assertEqual(weeks, {"2025-12-22": 10, "2025-12-29": 65, "2026-01-05": 20, "Undated": 3})
+        self.assertEqual(months, {"2025-12": 40, "2026-01": 55, "Undated": 3})
+        self.assertEqual(report["history"][0]["date_utc"], "2025-12-31")
+        for key in ("daily", "weekly", "monthly"):
+            self.assertEqual(sum(row["routes"] for row in report[key]), 1)
+            self.assertEqual(sum(row["total_tokens"] for row in report[key]), 98)
+        clipped = dashboard.summarize([self.root], days=2, today=date(2026, 1, 5))
+        self.assertEqual([r["total_tokens"] for r in clipped["weekly"]], [20, 35])
+        self.assertEqual(clipped["monthly"][0]["total_tokens"], 55)
+        self.assertEqual(clipped["history"], [])
+
+    def test_history_is_anonymous_and_matches_deduplicated_announcement_counts(self):
+        meta = record("session_meta", id="never-export-this")
+        escalation = "**Escalated reasoning level: High.**\nPrivateExampleText"
+        self.write(meta, message(), response(), message(), message(escalation), response(escalation), tokens(300))
+        self.write(meta, message(), tokens(50), name="copy.jsonl")
+        self.write(record("session_meta", source="subagent"), message(), tokens(100), name="worker.jsonl")
+        report = dashboard.summarize([self.root])
+        self.assertEqual(len(report["history"]), report["routes"] + report["escalations"])
+        self.assertEqual(len(report["history"]), 3)
+        self.assertEqual(report["history"][0], {"date_utc": "2026-06-08", "event": "Initial route",
+                                               "effort": "Medium", "profile": "Economy", "worker_target": "Yes"})
+        self.assertEqual(report["history"][-1], {"date_utc": "2026-06-08", "event": "Escalation",
+                                                "effort": "High", "profile": "Unspecified", "worker_target": "Unmarked"})
+        self.assertNotIn("never-export-this", json.dumps(report))
+        self.assertNotIn("PrivateExampleText", json.dumps(report))
+
+    def test_measured_comparison_handles_increases_ties_and_missing_usage(self):
+        self.write(message())
+        report = dashboard.summarize([self.root], baseline_tokens=100)
+        self.assertIsNone(report["comparison"]["difference_tokens"])
+        self.assertIsNone(report["comparison"]["difference_percent"])
+        self.assertIn("No positive usage", dashboard.render(report))
+        self.write(message(), tokens(80))
+        self.write(record("session_meta", source="subagent"), tokens(20), name="worker.jsonl")
+        self.assertIsNone(dashboard.summarize([self.root])["comparison"])
+        for baseline, delta, percent, label in ((125, 25, 20, "25 fewer tokens (20.0%)"),
+                                                (100, 0, 0, "Same token count"),
+                                                (80, -20, -25, "20 more tokens (25.0%)")):
+            with self.subTest(baseline=baseline):
+                report = dashboard.summarize([self.root], baseline_tokens=baseline)
+                self.assertEqual(report["comparison"], {"baseline_tokens": baseline,
+                                                        "difference_tokens": delta,
+                                                        "difference_percent": percent})
+                self.assertIn(label, dashboard.render(report))
+
+    def test_cli_csv_preserves_privacy_and_existing_outputs(self):
+        path = self.write(record("session_meta", id="PrivateIdentifier"),
+                          message(OPENING + "\n=2+2"), response(), tokens(620))
+        original = path.read_bytes()
+        args = ("--sessions", ".", "--output", "report.html", "--json", "report.json")
+        for extra in (("--csv", "sample.jsonl", "--force"), ("--baseline-tokens", "0"),
+                      ("--baseline-tokens", "-1"), ("--baseline-tokens", str(2**63))):
+            self.assertNotEqual(self.cli(*args, *extra).returncode, 0)
+        self.assertEqual(path.read_bytes(), original)
+        self.assertFalse((self.root / "report.html").exists())
+        self.assertFalse((self.root / "report.json").exists())
+        csv_path = self.root / "history.csv"
+        csv_path.write_text("preserve", encoding="utf-8")
+        args += ("--csv", "history.csv", "--baseline-tokens", "800")
+        self.assertNotEqual(self.cli(*args).returncode, 0)
+        self.assertEqual(csv_path.read_text(encoding="utf-8"), "preserve")
+        self.assertFalse((self.root / "report.html").exists())
+        run = self.cli(*args, "--force")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        raw = (self.root / "report.json").read_text(encoding="utf-8")
+        report = json.loads(raw)
+        self.assertEqual(report["comparison"]["difference_tokens"], 180)
+        with csv_path.open(encoding="utf-8", newline="") as stream:
+            self.assertEqual(list(csv.DictReader(stream)), report["history"])
+        html = (self.root / "report.html").read_text(encoding="utf-8")
+        for item in ("Private", "sample.jsonl", "=2+2", str(self.root), "https://"):
+            self.assertNotIn(item, csv_path.read_text(encoding="utf-8") + raw + html + run.stdout + run.stderr)
+
+    def test_csv_formula_guard_and_empty_export(self):
+        output = io.StringIO()
+        dashboard.write_csv(output, [])
+        self.assertEqual(list(csv.reader(io.StringIO(output.getvalue()))), [list(dashboard.HISTORY_FIELDS)])
+        values = ['=1,"hi"', " +formula", "-1", "@cmd", "\ttext"]
+        output = io.StringIO()
+        dashboard.write_csv(output, [dict(zip(dashboard.HISTORY_FIELDS, values))])
+        self.assertEqual(list(csv.reader(io.StringIO(output.getvalue())))[1], ["'" + v for v in values])
+
+    def test_offline_script_is_static_and_hash_authorized(self):
+        scripts = []
+        for text in (OPENING, OPENING.replace("Medium", "Ultra") + "\n</script><script>alert(1)</script>"):
+            self.write(message(text), tokens(20))
+            html = dashboard.render(dashboard.summarize([self.root]))
+            self.assertEqual(html.count("<script"), 1)
+            self.assertNotIn("alert(1)", html)
+            script = html.split('<script type="text/javascript">')[1].split("</script>")[0]
+            digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode("ascii")
+            self.assertIn("script-src 'sha256-" + digest + "'", html)
+            self.assertIn("default-src 'none'", html)
+            for label in ("Daily", "Weekly", "Monthly", "Search history", "Export filtered CSV",
+                          "System", "Light", "Dark", "100.0%"):
+                self.assertIn(label, html)
+            scripts.append(script)
+        self.assertEqual(scripts[0], scripts[1])
 
 
 if __name__ == "__main__":

@@ -1,30 +1,49 @@
-Astra AutoRoute v1.0.0 | Local ClamAV scan of the GitHub release ZIP and extracted files
-SHA-256: ef0f7bbf79b6d1bf2390fbbb66ec5b66e03a95d13a7d8aa53f1b0a3c8c9aefbf
+Astra AutoRoute v1.1.0 | Local ClamAV scan of the release ZIP, VSIX and extracted files
+SHA-256
+2dbef7506f83b5c6043c0fddee1057627445ceb5932d09cf4817d4f7edbf1da2  astra-autoroute.zip
+28eea09624c022ebf683dde209afc9aba33e1744dbb2bd19021a1b1224f9b958  astra-autoroute-1.1.0.vsix
 astra-autoroute.zip: OK
+astra-autoroute-1.1.0.vsix: OK
 files\assets\autoroute-demo.gif: OK
+files\assets\hero.svg: OK
 files\BENCHMARKS.md: OK
+files\CHANGELOG.md: OK
 files\CONTRIBUTING.md: OK
 files\guides\ar.md: OK
 files\guides\es.md: OK
 files\guides\zh-CN.md: OK
 files\Install-Windows.cmd: OK
 files\LICENSE: OK
+files\manage.py: OK
+files\measurements-1.1.csv: OK
 files\measurements.csv: OK
 files\README.md: OK
+files\Setup-Mac.command: OK
+files\Setup-Windows.cmd: OK
 files\skills\astra-autoroute\agents\openai.yaml: OK
 files\skills\astra-autoroute\references\dashboard.md: OK
+files\skills\astra-autoroute\references\profiles.md: OK
 files\skills\astra-autoroute\scripts\dashboard.html: OK
 files\skills\astra-autoroute\scripts\dashboard.py: OK
 files\skills\astra-autoroute\SKILL.md: OK
+files\Uninstall-Mac.command: OK
+files\Uninstall-Windows.cmd: OK
+plugin\extension\extension.js: OK
+plugin\extension\LICENSE.txt: OK
+plugin\extension\package.json: OK
+plugin\extension\readme.md: OK
+plugin\extension\route.js: OK
+plugin\extension.vsixmanifest: OK
+plugin\[Content_Types].xml: OK
 
 ----------- SCAN SUMMARY -----------
 Known viruses: 3628216
 Engine version: 1.5.5
-Scanned directories: 8
-Scanned files: 16
+Scanned directories: 10
+Scanned files: 33
 Infected files: 0
-Data scanned: 2.07 MiB
-Data read: 1.91 MiB (ratio 1.08:1)
-Time: 16.311 sec (0 m 16 s)
-Start Date: 2026:12:26 09:59:01
-End Date:   2026:12:26 09:59:17
+Data scanned: 611.62 KiB
+Data read: 497.63 KiB (ratio 1.23:1)
+Time: 15.880 sec (0 m 15 s)
+Start Date: 2026:12:26 10:25:19
+End Date:   2026:12:26 10:25:35

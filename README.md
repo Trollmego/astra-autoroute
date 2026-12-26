@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  AutoRoute shows your request in plain English and suggests how much effort to use.<br>
+  AutoRoute restates your request in plain English by default and suggests how much effort to use.<br>
   Simple tasks stay in your chat. For harder tasks, Codex can ask a second assistant for help.
 </p>
 
@@ -11,18 +11,18 @@
   <a href="skills/astra-autoroute/SKILL.md"><img alt="Read the Codex skill" src="https://img.shields.io/badge/Codex-read%20the%20skill-0F766E?style=flat-square"></a>
   <a href="#routing-guide"><img alt="Six reasoning levels" src="https://img.shields.io/badge/reasoning-Low%20to%20Ultra-6554C0?style=flat-square"></a>
   <a href="https://trollmego.github.io/astra-autoroute/#download"><img alt="Check and download the release ZIP" src="https://img.shields.io/badge/download-checked%20ZIP-2563EB?style=flat-square"></a>
-  <a href="docs/scan-report.txt"><img alt="ClamAV detected 0 threats in v1.0.0. Read the scan report." src="https://img.shields.io/badge/ClamAV-0%20threats%20detected-167045?style=flat-square"></a>
+  <a href="https://github.com/Trollmego/astra-autoroute/releases/download/v1.1.0/scan-report.txt"><img alt="ClamAV detected 0 threats in v1.1.0. Read the scan report." src="https://img.shields.io/badge/ClamAV-0%20threats%20detected-167045?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-475569?style=flat-square"></a>
 </p>
 
 <p align="center">
-  Scan results cover the <a href="https://trollmego.github.io/astra-autoroute/#download">v1.0.0 release ZIP</a> and all 15 files inside.
-  <a href="docs/scan-report.txt">Scan report and SHA-256</a><br>
+  Scan results cover the <a href="https://trollmego.github.io/astra-autoroute/#download">v1.1.0 release ZIP</a> and all files inside.
+  <a href="https://github.com/Trollmego/astra-autoroute/releases/download/v1.1.0/scan-report.txt">Scan report and SHA-256</a><br>
   <strong>English</strong> · <a href="guides/ar.md">العربية</a> · <a href="guides/es.md">Español</a> · <a href="guides/zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> · <a href="#demo">Demo</a> ·
+  <a href="#whats-new-in-11">New in 1.1</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="#quick-start">Quick start</a> · <a href="#demo">Demo</a> ·
   <a href="#install">Install</a> · <a href="#windows">Windows</a> · <a href="#macos">macOS</a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#automatic-mode">Automatic mode</a> ·
@@ -42,6 +42,51 @@ $skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/
 Open a **new chat** and try `$astra-autoroute Explain what git status --short shows. Do not run any commands.` Look for **Low**, a short restatement and an explanation.
 
 [Windows](#windows) · [Mac](#macos) · [Other options](#install) · [Use AutoRoute on every task](#automatic-mode) · [Website and video](https://trollmego.github.io/astra-autoroute/)
+
+## What's new in 1.1
+
+[Try a task in your browser](https://trollmego.github.io/astra-autoroute/#simulator) · [Watch six short demos](https://trollmego.github.io/astra-autoroute/#clips) · [See all changes](CHANGELOG.md)
+
+### Choose how Codex works
+
+Add options before your request. They apply to one task. You can combine them.
+
+```text
+$astra-autoroute @medium @protect @compact Add CSV export. Keep the column order.
+```
+
+| Option | What it does |
+| --- | --- |
+| `@low`, `@medium`, `@high`, `@xhigh`, `@max`, `@ultra` | Ask for a specific effort level. Your main chat settings stay the same. |
+| `@budget=800` | Ask Codex to aim for 800 tokens across the task. This is a goal. Codex cannot enforce a hard limit. |
+| `@confidence` | Show how sure Codex is about the choice and give a short reason. This is a judgment, not a measured score. |
+| `@protect` | List what must stay the same and check it at the end. |
+| `@compact` | Keep the summary to one short sentence. |
+| `@lang=es` | Show the summary in Spanish. Try `@lang=ar` for Arabic if your chat allows it. |
+| `@compare` | Show a short copy of your original request beside the summary. Leave out secrets. |
+| `@profile=docs` | Keep names and code examples exact when editing a guide. |
+| `@profile=investigate` | Start by looking for evidence before changing anything. |
+
+**When the task changes**, Codex checks the level again. A bug that affects several services may need more work. A quick spelling fix afterwards can go back to Low. If a missing detail changes the answer, Codex asks first. You can [share a community profile](skills/astra-autoroute/references/profiles.md).
+
+### Try it in VS Code
+
+1. Install the skill first. Download the [VS Code extension](https://github.com/Trollmego/astra-autoroute/releases/download/v1.1.0/astra-autoroute-1.1.0.vsix).
+2. Open Extensions, select **… → Install from VSIX** and choose the file.
+3. Open the Command Palette and run **Astra AutoRoute: Prepare Request**. Enter a task and choose a profile and level.
+4. Review the suggestion. Select **Copy request** and paste it into Codex.
+
+The extension and [simulator](https://trollmego.github.io/astra-autoroute/#simulator) use simple English keywords on your device. They do not send your task anywhere. Codex may choose a different level when it sees your project.
+
+### Setup and updates
+
+The [checked ZIP](https://trollmego.github.io/astra-autoroute/#download) includes a setup wizard for Windows and Mac. It needs Python 3.10 or newer. Open **Setup-Windows.cmd** or **Setup-Mac.command**. On Mac you can also run `bash Setup-Mac.command` in Terminal from the extracted folder.
+
+The wizard asks GitHub for the latest version when it opens. It compares the release with the setup package. It works offline if that check fails. Choose **1** to install, **2** to verify or **3** to uninstall. It never installs an update without you.
+
+**Moving from 1.0?** Move your old skill folder outside the skills directory as a backup. Install 1.1 and start a new chat. Your existing automatic mode instructions can stay.
+
+**One-click uninstall** is available through `Uninstall-Windows.cmd` or `Uninstall-Mac.command`. Use the matching package. It moves the unchanged user-wide copy to a backup and stops if the files differ. Remove any automatic mode instructions you added yourself.
 
 ## Demo
 
@@ -80,7 +125,7 @@ With AutoRoute active, Codex starts with two lines.
 > **Selected reasoning level: Medium (worker target).**<br>
 > **Refined prompt:** Export the table as a CSV with the same column names and order.
 
-The first line tells you how much effort Codex plans to use. The second restates your request in English so you can spot a missed detail. Codex continues right away unless it needs an answer or permission to proceed.
+The first line tells you how much effort Codex plans to use. The second restates your request in English by default so you can spot a missed detail. Codex continues right away unless it needs an answer or permission to proceed.
 
 **What’s a worker?** A worker is a Codex helper that takes on one assignment. Your main chat handles simple requests directly. For harder tasks, it can ask one worker for help and then check the result.
 
@@ -97,7 +142,7 @@ You need a version of Codex that supports skills. To use workers, your setup als
 
 ### Windows
 
-🛡️ **v1.0.0 · No threats detected** by ClamAV on December 26, 2026. [Read the scan report](docs/scan-report.txt).
+🛡️ **v1.1.0 · No threats detected** by ClamAV on December 26, 2026. [Read the scan report](https://github.com/Trollmego/astra-autoroute/releases/download/v1.1.0/scan-report.txt).
 
 1. [Download the skill ZIP](https://trollmego.github.io/astra-autoroute/#download).
 2. Select **Check and download ZIP**. Your browser checks the file automatically. You can also right-click the ZIP and scan it with your antivirus.
@@ -107,7 +152,7 @@ You need a version of Codex that supports skills. To use workers, your setup als
 <details>
 <summary><strong>How can I check my download?</strong></summary>
 
-We ran ClamAV locally on the release ZIP and all 15 files inside. The website checks the ZIP against this scan before saving it. The report covers the file with the matching SHA-256 fingerprint. It does not cover GitHub’s separate source archives or scan your computer. A scan can miss threats.
+We ran ClamAV locally on the release ZIP and all files inside. The website checks the ZIP against this scan before saving it. The report covers the file with the matching SHA-256 fingerprint. It does not cover GitHub’s separate source archives or scan your computer. A scan can miss threats.
 
 To compare your copy, open PowerShell in the download folder and run this command.
 
@@ -238,7 +283,7 @@ You can ask for a specific level or worker model. Codex follows your choice when
 <summary><strong>What happens during a task?</strong></summary>
 
 1. **Read the request.** Codex keeps exact names, paths, numbers and limits. Asking a question gives it permission to answer. Any changes still need your authorization.
-2. **Show the plan.** Codex states the effort and restates the task in English, leaving out secrets.
+2. **Show the plan.** Codex states the effort and restates the task in English by default, leaving out secrets.
 3. **Do the work.** Low stays in the main chat. Above Low, Codex asks one worker when available. It passes only the details needed for that assignment. The main chat handles sensitive steps, interaction with your screen and final review.
 4. **Adjust if needed.** If new evidence makes the task harder, Codex finishes or stops the first worker before assigning the remaining work at a higher level.
 5. **Check the result.** Codex compares the outcome with your request and corrections, checks what was most likely to go wrong and tells you what it could not verify.
@@ -294,7 +339,11 @@ The optional dashboard helps you compare the levels Codex announced, the worker 
 python skills/astra-autoroute/scripts/dashboard.py --sessions ./selected-sessions --output report.html
 ```
 
-Open `report.html` in your browser. The tool runs locally when you ask. Keep the logs and report private and out of commits and issues.
+Open `report.html` in your browser. Switch between daily, weekly and monthly charts. Check which effort levels you used most. Search anonymous history, filter it and download the matching rows as CSV. Choose a light or dark theme or follow your device.
+
+Add `--csv history.csv` to export all rows. Add `--baseline-tokens 12000` only if the same work previously used 12,000 tokens. Replace that number with your actual count. The report estimates how many more or fewer tokens you used. Our [six new runs](BENCHMARKS.md) showed no savings on tiny tasks.
+
+The tool runs locally when you ask. Keep the logs and report private and out of commits and issues.
 
 [Dashboard guide](skills/astra-autoroute/references/dashboard.md) · [Benchmark results](BENCHMARKS.md)
 
@@ -306,7 +355,7 @@ Open `report.html` in your browser. The tool runs locally when you ask. Keep the
 | **Codex can’t use the requested level.** | Codex tells you if it uses the closest supported effort on the allowed model or handles the task in chat. If you require an exact setting, it reports what prevents that choice. |
 | **The two opening lines are missing.** | Start a message with `$astra-autoroute`. Check for duplicate skill folders and restart Codex. For automatic mode, check that the instructions file applies to this project. |
 
-**To update**, review the new version and replace the installed `astra-autoroute` folder. Start a new chat.
+**To update**, follow [Setup and updates](#setup-and-updates).
 
 **To uninstall**, remove only that skill folder and the automatic mode instructions you added. Restore your previous model settings if you changed them. Start a new chat.
 
