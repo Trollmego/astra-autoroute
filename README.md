@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="#whats-new-in-11">New in 1.1</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="#quick-start">Quick start</a> · <a href="#demo">Demo</a> ·
+  <a href="#without-autoroute-vs-with-autoroute">Compare</a> · <a href="#whats-new-in-11">New in 1.1</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="#quick-start">Quick start</a> · <a href="#demo">Demo</a> ·
   <a href="#install">Install</a> · <a href="#windows">Windows</a> · <a href="#macos">macOS</a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#automatic-mode">Automatic mode</a> ·
@@ -30,6 +30,20 @@
   <a href="#profiles">Profiles</a> · <a href="#local-dashboard">Dashboard</a> ·
   <a href="#troubleshooting">Help</a> · <a href="#references-and-feedback">Docs</a>
 </p>
+
+## Without AutoRoute vs With AutoRoute
+
+> Add CSV export. Keep the same columns.
+
+Here’s how Codex might start the same task.
+
+| Without AutoRoute | With AutoRoute |
+| --- | --- |
+| I’ll check how the table works and add a CSV download. | **Selected reasoning level: Medium (worker target).**<br>**Refined prompt:** Add a CSV download. Check that the column names and order stay the same. |
+
+**What if you only meant the visible columns?** You can spot the difference in the first reply and correct it early.
+
+[Try this example in your browser — no install needed](https://trollmego.github.io/astra-autoroute/#simulator) · [Install the skill](#quick-start)
 
 ## Quick start
 
