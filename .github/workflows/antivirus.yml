@@ -1,0 +1,55 @@
+name: Antivirus check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/antivirus.yml', 'skills/**', 'Install-Windows.cmd']
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            gh release download "$TAG" --pattern astra-autoroute.zip
+          else
+            git archive --format=zip -o astra-autoroute.zip HEAD LICENSE Install-Windows.cmd README.md BENCHMARKS.md measurements.csv CONTRIBUTING.md assets guides skills
+          fi
+          unzip -t astra-autoroute.zip
+          unzip -q astra-autoroute.zip -d unpacked
+          test -s unpacked/Install-Windows.cmd
+          test -s unpacked/skills/astra-autoroute/SKILL.md
+          sha256sum astra-autoroute.zip | tee SHA256SUMS.txt
+      - name: Update ClamAV
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clamav
+          sudo systemctl stop clamav-freshclam
+          sudo freshclam
+      - name: Scan the ZIP and all extracted files
+        run: |
+          set -eo pipefail
+          date -u | tee scan.txt
+          clamscan --version | tee -a scan.txt
+          clamscan -r --alert-encrypted=yes --alert-exceeds-max=yes astra-autoroute.zip unpacked | tee -a scan.txt
+          sha256sum -c SHA256SUMS.txt
+          cat SHA256SUMS.txt >> scan.txt
+          cat scan.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scanned-download
+          path: |
+            astra-autoroute.zip
+            SHA256SUMS.txt
+            scan.txt

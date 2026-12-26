@@ -8,7 +8,7 @@
 <p align="center">
   <a href="skills/astra-autoroute/SKILL.md"><img alt="Read the Codex skill" src="https://img.shields.io/badge/Codex-read%20the%20skill-0F766E?style=flat-square"></a>
   <a href="#routing-guide"><img alt="Six reasoning levels" src="https://img.shields.io/badge/reasoning-Low%20to%20Ultra-6554C0?style=flat-square"></a>
-  <a href="https://github.com/Trollmego/astra-autoroute/archive/refs/heads/main.zip"><img alt="Download the ZIP" src="https://img.shields.io/badge/download-ZIP-2563EB?style=flat-square"></a>
+  <a href="https://github.com/Trollmego/astra-autoroute/releases/latest/download/astra-autoroute.zip"><img alt="Download the ZIP" src="https://img.shields.io/badge/download-ZIP-2563EB?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -74,7 +74,26 @@ $skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/
 
 [Copy the installer prompt from the website](https://trollmego.github.io/astra-autoroute/#install)
 
-**On Windows**, you can also [download the skill ZIP](https://github.com/Trollmego/astra-autoroute/releases/download/v1.0.0/astra-autoroute.zip), extract it and double-click `Install-Windows.cmd`. This installs the skill for all your projects. It leaves your settings alone and stops if the skill is already installed.
+**On Windows**
+
+1. [Download the skill ZIP](https://github.com/Trollmego/astra-autoroute/releases/latest/download/astra-autoroute.zip).
+2. [Check the scan report and SHA-256](https://github.com/Trollmego/astra-autoroute/releases/latest) for that version. You can also right-click the ZIP and scan it with your antivirus.
+3. Extract the ZIP and double-click `Install-Windows.cmd`. It installs the skill for all your projects and stops if it’s already installed.
+
+<details>
+<summary><strong>How can I check my download?</strong></summary>
+
+ClamAV checks the release ZIP and the files inside it on GitHub. The report covers the file with the matching SHA-256 fingerprint. It does not cover GitHub’s separate source archives or scan your computer. A scan can miss threats.
+
+To compare your copy, open PowerShell in the download folder and run this command.
+
+```powershell
+Get-FileHash .\astra-autoroute.zip -Algorithm SHA256
+```
+
+Compare the full result with the SHA-256 on the release page. Uppercase and lowercase letters mean the same thing. If it differs, don’t run the installer.
+
+</details>
 
 <details>
 <summary><strong>Install by copying the folder yourself</strong></summary>
