@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Routing history · Astra AutoRoute</title>
+<style>
+:root { color-scheme: light; --ink: #132f31; --muted: #4e676b; --line: #dbe4df; --accent: #027669; }
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f6f2; color: var(--ink); font: 16px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums }
+main { max-width: 1200px; margin: auto; padding: 28px clamp(14px, 4vw, 52px) }
+header, .brand, .title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem }
+header { padding-bottom: 18px; border-bottom: 1px solid var(--line) }
+.brand { font-weight: 750; letter-spacing: -.025em }
+.mark { background: var(--accent); color: #fff; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50% }
+small, p, footer { color: var(--muted); font-size: .86rem; margin: 0 }
+.title { margin: 26px 0 22px }
+h1, h2 { margin: 0; letter-spacing: -.04em; line-height: 1.2 }
+h1 { font-size: clamp(2rem, 4vw, 2.8rem) }
+h2 { font-size: 1.23rem; letter-spacing: -.02em; margin-bottom: .35rem }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px }
+section { min-width: 0; padding: clamp(16px, 2.6vw, 26px); border: 1px solid var(--line); background: white; border-radius: 18px }
+.hero { color: white; background: #103e40; border-color: transparent }
+.hero p, .hero small { color: #bfe4dc }
+.hero strong { display: block; color: #a4f3c5; font-size: clamp(2.25rem, 5vw, 3.45rem); letter-spacing: -.05em; overflow-wrap: anywhere }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 0 }
+.metrics b { font-size: 1.24rem; display: block; overflow-wrap: anywhere }
+.summary .metrics { margin: 0 0 1rem; gap: .9rem }
+.summary b { font-size: 1.8rem; line-height: 1.25; margin-top: .15em }
+.bar { display: grid; grid-template-columns: 6rem minmax(2rem, 1fr) auto; align-items: center; gap: .8rem; font-size: .9rem; margin-top: .85rem }
+meter { height: .7rem; width: 100%; appearance: none; background: #e9f0ed; border: none; border-radius: 100px }
+meter::-webkit-meter-bar { border: none; border-radius: 100px; background: #e9f0ed }
+meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 100px }
+meter::-moz-meter-bar { background: var(--accent); border-radius: 100px }
+.profile { --accent: #5663ad }
+.profile .bar { margin-top: 1.25rem }
+.scroll { overflow: auto; max-height: 23rem; margin-top: 1rem }
+table { border-spacing: 0; width: 100%; font-size: .87rem; text-align: right }
+th, td { padding: 11px 7px; border-bottom: 1px solid var(--line); white-space: nowrap }
+th { position: sticky; top: 0; color: var(--muted); background: #f4f7f5; font-size: .8rem }
+th:first-child, td:first-child { text-align: left }
+footer { padding: 8px 2px 24px }
+footer p { margin-top: 5px }
+@media (max-width: 780px) { .grid { grid-template-columns: 1fr } .title { margin-top: 20px } }
+@media print {
+  body { background: white }
+  main { padding: 0 }
+  .grid { display: block }
+  section { margin-bottom: 12px; break-inside: avoid }
+  .hero, .hero strong, .hero small, .hero p { background: white; color: black }
+  .scroll { max-height: none; overflow: visible }
+  th { position: static }
+}
+</style>
+<main>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">↗</span> Astra AutoRoute</div>
+    <small>Local report · Offline</small>
+  </header>
+  <div class="title"><h1>Routing history</h1><small>$window</small></div>
+  <div class="grid">
+    <section class="hero">
+      <h2>Recorded tokens</h2>
+      <strong>$total_tokens</strong>
+      <p>Across $sessions active sessions, including $worker_sessions worker sessions.</p>
+      <div class="metrics">
+        <div><small>Input</small><b>$input_tokens</b><small>$cached_input_tokens cached</small></div>
+        <div><small>Output</small><b>$output_tokens</b><small>$reasoning_output_tokens reasoning</small></div>
+      </div>
+    </section>
+    <section class="summary" aria-label="Routing summary">
+      <div class="metrics">
+        <div><small>Initial routes</small><b>$routes</b></div>
+        <div><small>Worker targets</small><b>$worker_targets</b></div>
+        <div><small>Escalations</small><b>$escalations</b></div>
+        <div><small>Worker sessions</small><b>$worker_sessions</b></div>
+      </div>
+      <p>Routes and escalations come from assistant announcements. Worker sessions come from session metadata. A target alone does not confirm a launch.</p>
+    </section>
+    <section>
+      <h2>Selected effort</h2>
+      <p>Share of initial route announcements.</p>
+      $levels
+    </section>
+    <section class="profile">
+      <h2>Routing profiles</h2>
+      <p>Unspecified means the opening did not identify a profile.</p>
+      $profiles
+    </section>
+    <section>
+      <h2>Usage by context</h2>
+      <p>Token increases grouped by the latest recorded turn settings.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Token counts by context">
+        <table aria-label="Recorded turn settings and token counts">
+          <thead><tr><th>Model</th><th>Effort</th><th>Tokens</th></tr></thead>
+          <tbody>$contexts</tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>Daily activity</h2>
+      <p>Dates use UTC. Only days with recorded activity appear.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Historical activity">
+        <table aria-label="Daily activity in UTC">
+          <thead><tr><th>Date</th><th>Routes</th><th>Escalations</th><th>Tokens</th></tr></thead>
+          <tbody>$daily</tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <b>Coverage</b>
+    <p>$notes</p>
+    <p>Usage includes all selected sessions, even those without a routing announcement. Missing fields contribute zero. Cached and reasoning tokens are subsets of input and output. These records cannot establish billing, savings or task success.</p>
+  </footer>
+</main>
+</html>

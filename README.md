@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>See how Codex understood your request before it starts work.</strong><br>
-  Simple tasks stay in chat. Harder tasks go to one Astra worker when available.
+  Simple tasks stay in chat. Harder tasks go to one compatible worker when available.
 </p>
 
 <p align="center">
@@ -24,6 +24,10 @@
   <sub>Illustrative animation · Three requests, three routing decisions</sub>
 </p>
 
+<p align="center"><a href="https://trollmego.github.io/astra-autoroute/">Live site &amp; video</a> · <a href="#profiles">Profiles</a> · <a href="#local-dashboard">Dashboard</a> · <a href="BENCHMARKS.md">Benchmarks</a> · <a href="https://github.com/Trollmego/astra-autoroute/releases/latest">Latest release</a></p>
+
+<p align="center">English · <a href="guides/ar.md">العربية</a> · <a href="guides/es.md">Español</a> · <a href="guides/zh-CN.md">简体中文</a></p>
+
 ## What you see
 
 Start with a request in your own words.
@@ -43,7 +47,11 @@ You can spot a missed constraint immediately. Codex continues unless a missing d
 
 ## Install
 
-Use a Codex client with skills support. Full routing also requires permission to spawn subagents and access to `gpt-6.3-astra` at the chosen effort. Availability varies by account and client.
+Use a Codex client with skills support. Full routing also requires permission to spawn subagents and a compatible model at the chosen effort. Availability varies by account and client.
+
+**[Download the skill ZIP](https://github.com/Trollmego/astra-autoroute/releases/download/v1.0.0/astra-autoroute.zip)** · [Copy installer prompt](https://trollmego.github.io/astra-autoroute/#install)
+
+On Windows, extract the release ZIP and double-click `Install-Windows.cmd` for a user-wide install. It copies the skill only, leaves configuration untouched and refuses to overwrite an existing installation. Or use the installer below.
 
 **1. Send this to Codex using the skill installer.**
 
@@ -66,6 +74,12 @@ The destination should contain `SKILL.md` and `agents/openai.yaml` directly.
 
 </details>
 
+Alternatively, with Node.js and the [Skills CLI](https://skills.sh/docs), run this in the target repository. Review the selected destination before accepting.
+
+```sh
+npx skills add Trollmego/astra-autoroute --skill astra-autoroute -a codex
+```
+
 **2. Open a new chat and try a read-only request.**
 
 ```text
@@ -81,7 +95,7 @@ Installation makes the skill discoverable. To request it for **every new task**,
 ```markdown
 For every new main-chat task, apply $astra-autoroute.
 Start with the selected effort and a concise English refined prompt.
-Handle Low directly. For higher levels, explicitly spawn one GPT-6.3 Astra
+Handle Low directly. For higher levels, explicitly spawn one compatible
 subagent at the selected effort when supported and permitted.
 Workers must never route again. Disclose any fallback and verify the result.
 ```
@@ -100,6 +114,28 @@ model_reasoning_effort = "low"
 
 </details>
 
+## Profiles
+
+| Profile | When the choice is close |
+| --- | --- |
+| Economy | Try a focused check before spending more effort. |
+| Balanced (default) | Raise effort when a concrete risk warrants it. |
+| Quality | Add independent scrutiny for mistakes that are hard to reverse. |
+
+Try `$astra-autoroute Economy: fix only the heading typo` or `$astra-autoroute Quality: review this migration for data loss. No edits.` To persist a preference, add `Use the Economy profile for Astra AutoRoute.` to your instructions.
+
+Workers inherit the current model where supported. To keep the original Astra-only behavior, add `Use only gpt-6.3-astra for AutoRoute workers. If unavailable, work locally and report the fallback.` Or specify another supported worker model in your request. The available effort levels depend on your client and model.
+
+## Local dashboard
+
+From a repository checkout, point the optional Python 3.10+ tool at a folder of selected Codex session logs. Replace the example path with your own.
+
+```sh
+python skills/astra-autoroute/scripts/dashboard.py --sessions ./selected-sessions --output report.html
+```
+
+Open `report.html` locally. Compare announced targets, observed sessions and logged usage. No ongoing collection is required. Keep private logs out of issues and commits. [Dashboard guide](skills/astra-autoroute/references/dashboard.md) · [Benchmark results](BENCHMARKS.md)
+
 ## Routing guide
 
 AutoRoute chooses the lowest effort likely to finish reliably. A batch of predictable edits can stay at Low. A single sentence about duplicate charges may warrant High.
@@ -107,17 +143,17 @@ AutoRoute chooses the lowest effort likely to finish reliably. A batch of predic
 | Target | Example | Execution |
 | --- | --- | --- |
 | **Low** | Explain a flag or fix a typo | Main chat |
-| **Medium** | Add a CSV export using an existing pattern | One Astra worker |
-| **High** | Diagnose intermittent duplicate payments | One Astra worker |
-| **XHigh** | Trace latency across a queue, database and API | One Astra worker |
-| **Max** | Plan a multi-region migration with interacting rollback constraints | One Astra worker |
-| **Ultra** | Resolve an exceptional design problem with competing system-wide guarantees | One Astra worker |
+| **Medium** | Add a CSV export using an existing pattern | One worker |
+| **High** | Diagnose intermittent duplicate payments | One worker |
+| **XHigh** | Trace latency across a queue, database and API | One worker |
+| **Max** | Plan a multi-region migration with interacting rollback constraints | One worker |
+| **Ultra** | Resolve an exceptional design problem with competing system-wide guarantees | One worker |
 
 These are examples. Uncertainty, dependencies and consequences matter. Explicit user preferences take priority within the available capabilities.
 
 1. **Interpret.** Preserve literal names, paths, numbers, exclusions and corrections. Identify what success looks like and what must stay unchanged.
 2. **Restate.** Show the target and a concise English version of the task. Omit secrets. A question stays a question.
-3. **Route.** For delegated work, request `gpt-6.3-astra` with the corresponding lowercase `reasoning_effort` and `fork_turns: "none"`. The worker gets a focused assignment. The main chat retains sensitive operations, shared UI and final review.
+3. **Route.** For delegated work, request the allowed model with the corresponding lowercase `reasoning_effort` and `fork_turns: "none"`. The worker gets a focused assignment. The main chat retains sensitive operations, shared UI and final review.
 4. **Adapt.** If the task gets harder, finish or stop the first worker and escalate only the unresolved part. Reassess every new task independently.
 5. **Verify.** Compare the outcome with the original request, check the likeliest failure and report anything still unverified.
 
@@ -138,13 +174,15 @@ Delegation adds a worker prompt, context and coordination. It can cost more than
 
 **The selector still says Low.** Expected. The opening announces a routing choice. Check subagent activity or a successful launch confirmation to verify that a worker ran.
 
-**A level is unavailable.** The skill requests the nearest supported effort on Astra or falls back to local work and reports the change. It does not silently select another worker model.
+**A level is unavailable.** The skill requests the nearest supported effort on the allowed model or falls back to local work and reports the change. It does not silently select another worker model.
 
 **The header is missing.** Try explicit invocation, check for duplicate skill folders and restart Codex. For automatic mode, confirm that the rule is in scope for the current project.
 
 **Update or uninstall.** Replace the installed folder with a reviewed newer copy to update. To uninstall, remove only that folder and the automatic-mode block you added. Restore your previous model settings if you changed them. Start a fresh session.
 
 ## References and feedback
+
+[Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 [Codex skills](https://developers.openai.com/codex/skills/) · [Subagents](https://developers.openai.com/codex/subagents/) · [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) · [Configuration](https://developers.openai.com/codex/config-reference/)
 
@@ -154,4 +192,4 @@ If a task gets routed too high or too low, [open an issue](https://github.com/Tr
 
 ---
 
-Astra AutoRoute is an independent community project. The package contains [instructions](skills/astra-autoroute/SKILL.md) and [UI metadata](skills/astra-autoroute/agents/openai.yaml). It includes no proxy, background service, API key handling or telemetry.
+Astra AutoRoute is an independent community project. The package contains [instructions](skills/astra-autoroute/SKILL.md) and [UI metadata](skills/astra-autoroute/agents/openai.yaml). The optional dashboard runs locally. The package includes no proxy, background service, API key handling or telemetry.

@@ -1,0 +1,26 @@
+name: Routing or refinement issue
+description: Report a misread request, wrong effort or missing fallback
+body:
+  - type: markdown
+    attributes:
+      value: "Use fictional examples. Never upload session logs, credentials or private code."
+  - type: textarea
+    attributes:
+      label: Sanitized request
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected interpretation and effort
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Observed result and worker evidence
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Codex version and platform
+    validations:
+      required: true

@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a workflow improvement
+body:
+  - type: markdown
+    attributes:
+      value: "Use fictional examples. Never upload session logs, credentials or private code."
+  - type: textarea
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How to verify success
+    validations:
+      required: true

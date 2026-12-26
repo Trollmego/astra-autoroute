@@ -1,0 +1,21 @@
+name: Dashboard issue
+description: Report a local report or counting problem
+body:
+  - type: markdown
+    attributes:
+      value: "Use fictional examples. Never upload session logs, credentials or private code."
+  - type: textarea
+    attributes:
+      label: Python and Codex versions
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps using fictional records
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and observed totals
+    validations:
+      required: true
