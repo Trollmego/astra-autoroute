@@ -1,10 +1,10 @@
 <p align="center">
-  <a name="astra-autoroute" href="https://trollmego.github.io/astra-autoroute/"><img src="assets/hero.svg" width="100%" alt="Astra AutoRoute"></a>
+  <a name="astra-autoroute" href="https://trollmego.github.io/astra-autoroute/"><img src="assets/hero.svg" width="100%" alt="Astra AutoRoute for Codex"></a>
 </p>
 
 <p align="center">
-  AutoRoute restates your request in plain English by default and suggests how much effort to use.<br>
-  Simple tasks stay in your chat. For harder tasks, Codex can ask a second assistant for help.
+  <strong>Astra AutoRoute for Codex</strong> turns your request into a clear prompt and picks an effort level.<br>
+  See the plan before work starts and track token use in a private dashboard.
 </p>
 
 <p align="center">

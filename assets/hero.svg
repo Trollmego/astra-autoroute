@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+<title>Astra AutoRoute for Codex</title>
+<desc>Refines your prompt and matches reasoning effort to the task.</desc>
 <defs>
 <linearGradient id="sky" x2="1" y2=".3"><stop stop-color="#080f20"/><stop offset="1" stop-color="#18213c"/></linearGradient>
 <pattern id="stars" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#566997" opacity=".45"/></pattern>
@@ -6,9 +8,9 @@
 <rect width="1200" height="320" rx="26" fill="url(#sky)"/>
 <rect x="670" y="21" width="505" height="278" fill="url(#stars)"/>
 <g font-family="Arial, sans-serif">
-<text x="120" y="86" font-size="21" font-weight="bold" letter-spacing="4" fill="#cbd7f0">CODEX SKILL</text>
-<text x="52" y="181" fill="#f8faff" font-size="78" font-weight="bold" letter-spacing="-3">Astra <tspan fill="#62efd0">AutoRoute</tspan></text>
-<text x="56" y="243" fill="#d5def1" font-size="28">See what Codex understood before it starts.</text>
+<text x="120" y="86" font-size="20" font-weight="bold" letter-spacing="3" fill="#cbd7f0">REASONING LEVELS</text>
+<text x="52" y="169" fill="#f8faff" font-size="49" font-weight="bold" letter-spacing="-2">Astra <tspan fill="#62efd0">AutoRoute</tspan> for Codex</text>
+<text x="56" y="221" fill="#d5def1" font-size="29">Refines your prompt and matches<tspan x="56" dy="37">reasoning effort to the task.</tspan></text>
 <path d="M56 68h21l18 -9" stroke="#62efd0" stroke-width="4" fill="none"/><circle cx="95" cy="59" r="4" fill="#62efd0"/>
 <path d="M685 150 C825 150 837 72 967 72" fill="none" stroke="#62efd0" stroke-width="5" stroke-linecap="round"/>
 <circle cx="967" cy="72" r="9" fill="#62efd0"/>

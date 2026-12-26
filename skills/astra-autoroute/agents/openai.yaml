@@ -1,5 +1,5 @@
 interface:
-  display_name: "Astra AutoRoute"
+  display_name: "Astra AutoRoute for Codex"
   short_description: "Refine prompts and route Codex tasks by difficulty"
   default_prompt: "Use $astra-autoroute to clarify my request, choose the lowest reliable effort, and verify the result."
 policy:

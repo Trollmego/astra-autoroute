@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Add the next user-visible change here.
+- The project now appears as **Astra AutoRoute for Codex**. The repository link and `$astra-autoroute` command stay the same.
 
 ## [1.1.0](https://github.com/Trollmego/astra-autoroute/releases/tag/v1.1.0) · 2026-12-26
 
