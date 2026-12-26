@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick start</a> · <a href="#demo">Demo</a> ·
-  <a href="#install">Install</a> ·
+  <a href="#install">Install</a> · <a href="#windows">Windows</a> · <a href="#macos">macOS</a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#automatic-mode">Automatic mode</a> ·
   <a href="#routing-guide">How it works</a> ·
@@ -41,7 +41,7 @@ $skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/
 
 Open a **new chat** and try `$astra-autoroute Explain what git status --short shows. Do not run any commands.` Look for **Low**, a short restatement and an explanation.
 
-[Windows and other install options](#install) · [Use AutoRoute on every task](#automatic-mode) · [Website and video](https://trollmego.github.io/astra-autoroute/)
+[Windows](#windows) · [Mac](#macos) · [Other options](#install) · [Use AutoRoute on every task](#automatic-mode) · [Website and video](https://trollmego.github.io/astra-autoroute/)
 
 ## Demo
 
@@ -95,13 +95,14 @@ You need a version of Codex that supports skills. To use workers, your setup als
 
 **In Codex**, use the [quick start](#quick-start) or [copy the installer prompt from the website](https://trollmego.github.io/astra-autoroute/#install).
 
-**On Windows**
+### Windows
 
 🛡️ **v1.0.0 · No threats detected** by ClamAV on December 26, 2026. [Read the scan report](docs/scan-report.txt).
 
 1. [Download the skill ZIP](https://trollmego.github.io/astra-autoroute/#download).
 2. Select **Check and download ZIP**. Your browser checks the file automatically. You can also right-click the ZIP and scan it with your antivirus.
-3. Extract the ZIP and double-click `Install-Windows.cmd`. It installs the skill for all your projects and stops if it’s already installed.
+3. Right-click the ZIP, choose **Extract All**, open the extracted folder and double-click `Install-Windows.cmd`. It installs the skill for all your projects and stops if it’s already installed.
+4. Open a new Codex chat and [try a simple request](#try-it).
 
 <details>
 <summary><strong>How can I check my download?</strong></summary>
@@ -117,6 +118,21 @@ Get-FileHash .\astra-autoroute.zip -Algorithm SHA256
 Compare the full result with the SHA-256 on the release page. Uppercase and lowercase letters mean the same thing. If it differs, don’t run the installer.
 
 </details>
+
+### macOS
+
+1. Open Codex on your Mac and start a chat.
+2. Paste this line into the chat and press **Return**. You can also [copy it from the website](https://trollmego.github.io/astra-autoroute/#macos).
+
+```text
+$skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/skills/astra-autoroute
+```
+
+3. Once installed, open a new chat and [try a simple request](#try-it).
+
+**Prefer Finder?** Extract the [release ZIP](https://trollmego.github.io/astra-autoroute/#download). Open `skills` and copy the `astra-autoroute` folder. In Finder, press **Shift + Command + G** and enter `~/.agents/skills/`. Paste the folder there without replacing an existing copy. If the location is missing, use the Codex steps above.
+
+### Other installation options
 
 <details>
 <summary><strong>Install by copying the folder yourself</strong></summary>
