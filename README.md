@@ -1,8 +1,8 @@
 <h1 align="center">Astra AutoRoute</h1>
 
 <p align="center">
-  <strong>See how Codex understood your request before it starts work.</strong><br>
-  Simple tasks stay in chat. Harder tasks go to one compatible worker when available.
+  <strong>Ask Codex in your own words. See what it understood before it starts.</strong><br>
+  This skill helps Codex choose how much effort to spend on each request.
 </p>
 
 <p align="center">
@@ -13,84 +13,114 @@
 
 <p align="center">
   <a href="#install">Install</a> ·
-  <a href="#automatic-mode">Automatic mode</a> ·
-  <a href="#routing-guide">Routing guide</a> ·
   <a href="#try-it">Try it</a> ·
-  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#automatic-mode">Automatic mode</a> ·
+  <a href="#routing-guide">How it works</a> ·
+  <a href="#profiles">Profiles</a> · <a href="#troubleshooting">Help</a>
 </p>
 
 <p align="center">
-  <img src="assets/autoroute-demo.gif" width="860" alt="AutoRoute handles a typo directly at Low, assigns a CSV export to a Medium worker and sends a duplicate payment investigation to a High worker."><br>
-  <sub>Illustrative animation · Three requests, three routing decisions</sub>
+  <img src="assets/autoroute-demo.gif" width="860" alt="Low fixes a typo in the title only. Medium exports a CSV with the same columns. High investigates duplicate payments without making edits."><br>
+  <sub>Three example requests and the effort Codex might choose for each one.</sub>
 </p>
 
-<p align="center"><a href="https://trollmego.github.io/astra-autoroute/">Live site &amp; video</a> · <a href="#profiles">Profiles</a> · <a href="#local-dashboard">Dashboard</a> · <a href="BENCHMARKS.md">Benchmarks</a> · <a href="https://github.com/Trollmego/astra-autoroute/releases/latest">Latest release</a></p>
-
-<p align="center">English · <a href="guides/ar.md">العربية</a> · <a href="guides/es.md">Español</a> · <a href="guides/zh-CN.md">简体中文</a></p>
+<p align="center">
+  <a href="https://trollmego.github.io/astra-autoroute/">Website and video</a> ·
+  <a href="https://github.com/Trollmego/astra-autoroute/releases/latest">Latest release</a> ·
+  <a href="BENCHMARKS.md">Benchmarks</a><br>
+  English · <a href="guides/ar.md">العربية</a> · <a href="guides/es.md">Español</a> · <a href="guides/zh-CN.md">简体中文</a>
+</p>
 
 ## What you see
 
-Start with a request in your own words.
+You can write in your usual language, even if you mix languages or make a typo. Here’s an example.
 
-> Make the export open in Excel without changing any columns.
+> Export this table as a CSV. Keep the same columns.
 
-AutoRoute opens the task with two lines.
+With AutoRoute active, Codex starts with two lines.
 
-> **Selected reasoning level: Medium (worker target).**
->
-> **Refined prompt:** Make the export open correctly in Excel while preserving column names, order and data.
+> **Selected reasoning level: Medium (worker target).**<br>
+> **Refined prompt:** Export the table as a CSV with the same column names and order.
 
-You can spot a missed constraint immediately. Codex continues unless a missing detail affects correctness, safety or permission. Here, it should inspect the export before deciding whether the cause is encoding, delimiters or something else.
+The first line tells you how much effort Codex plans to use. The second restates your request in English so you can spot a missed detail. Codex continues right away unless it needs an answer or permission to proceed.
+
+**What’s a worker?** A worker is a Codex helper that takes on one assignment. Your main chat handles simple requests directly. For harder tasks, it can ask one worker for help and then check the result.
 
 > [!NOTE]
-> **Your main chat keeps its configured model and effort.** A worker target tells you what Codex plans to request. Codex confirms a successful launch separately and reports any fallback.
+> **Your main chat keeps its current model and effort.** “Worker target” means Codex plans to ask for that level. Codex confirms when a worker starts and tells you if the plan changes.
 
 ## Install
 
-Use a Codex client with skills support. Full routing also requires permission to spawn subagents and a compatible model at the chosen effort. Availability varies by account and client.
+You need a version of Codex that supports skills. To use workers, your setup also needs to allow subagents and support the requested model and effort.
 
-**[Download the skill ZIP](https://github.com/Trollmego/astra-autoroute/releases/download/v1.0.0/astra-autoroute.zip)** · [Copy installer prompt](https://trollmego.github.io/astra-autoroute/#install)
+### 1. Choose one way to install
 
-On Windows, extract the release ZIP and double-click `Install-Windows.cmd` for a user-wide install. It copies the skill only, leaves configuration untouched and refuses to overwrite an existing installation. Or use the installer below.
-
-**1. Send this to Codex using the skill installer.**
+**In Codex**, paste this into a chat and send it.
 
 ```text
 $skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/skills/astra-autoroute
 ```
 
+[Copy the installer prompt from the website](https://trollmego.github.io/astra-autoroute/#install)
+
+**On Windows**, you can also [download the skill ZIP](https://github.com/Trollmego/astra-autoroute/releases/download/v1.0.0/astra-autoroute.zip), extract it and double-click `Install-Windows.cmd`. This installs the skill for all your projects. It leaves your settings alone and stops if the skill is already installed.
+
 <details>
-<summary><strong>Prefer to install manually?</strong></summary>
+<summary><strong>Install by copying the folder yourself</strong></summary>
 
-[Download the ZIP](https://github.com/Trollmego/astra-autoroute/archive/refs/heads/main.zip), extract it and copy the inner `skills/astra-autoroute` folder to **one** location.
+[Download the repository ZIP](https://github.com/Trollmego/astra-autoroute/archive/refs/heads/main.zip) and extract it. Open the `skills` folder inside. Copy the `astra-autoroute` folder to one of these locations.
 
-| Scope | Destination |
+| Where you want to use it | Final folder path |
 | --- | --- |
-| One repository | `<repo>/.agents/skills/astra-autoroute/` |
+| One project | `<repo>/.agents/skills/astra-autoroute/` |
 | All projects on macOS or Linux | `~/.agents/skills/astra-autoroute/` |
 | All projects on Windows | `%USERPROFILE%\.agents\skills\astra-autoroute\` |
 
-The destination should contain `SKILL.md` and `agents/openai.yaml` directly.
+Replace `<repo>` with your project folder. Open the final folder and check that you see `SKILL.md` and an `agents` folder containing `openai.yaml`.
 
 </details>
 
-Alternatively, with Node.js and the [Skills CLI](https://skills.sh/docs), run this in the target repository. Review the selected destination before accepting.
+<details>
+<summary><strong>Install from a terminal with Node.js</strong></summary>
+
+Open a terminal in your project folder and run the [Skills CLI](https://skills.sh/docs) command below. Check the installation folder before you accept.
 
 ```sh
 npx skills add Trollmego/astra-autoroute --skill astra-autoroute -a codex
 ```
 
-**2. Open a new chat and try a read-only request.**
+</details>
+
+### 2. Check that it works
+
+Open a **new chat** and send this message.
 
 ```text
 $astra-autoroute Explain what git status --short shows. Do not run any commands.
 ```
 
-Look for **Low**, a one-line restatement and a direct explanation. Codex should run no commands.
+Look for **Low**, a short restatement and an explanation. Codex should run no commands.
+
+## Try it
+
+Start a request with `$astra-autoroute` whenever you want to use the skill. Here are three examples you can adapt to your project.
+
+| What to send | What to expect |
+| --- | --- |
+| `$astra-autoroute Fix the typo in the title only.` | **Low** · Codex edits just the title. |
+| `$astra-autoroute Add a CSV export. Keep the same columns.` | **Medium** · If your project already has a similar export, a worker can follow that example. |
+| `$astra-autoroute Investigate why a payment sometimes goes through twice. No edits.` | **High** · Codex looks for the cause and leaves the code unchanged. |
+
+Each new task gets a fresh decision. A quick typo fix can still get Low right after a difficult investigation.
 
 ## Automatic mode
 
-Installation makes the skill discoverable. To request it for **every new task**, append this block to the project's `AGENTS.md` or, for all projects, to `~/.codex/AGENTS.md` in your default Codex home. Keep existing instructions. Pair a global rule with a user-wide installation.
+Want AutoRoute to run on every new task? Add the block below to the end of **one** instructions file. Keep any instructions you already have.
+
+| Where to turn it on | File to edit |
+| --- | --- |
+| Only this project | `AGENTS.md` in the project folder |
+| All projects | `~/.codex/AGENTS.md` in the default Codex home. Install the skill for all projects first. |
 
 ```markdown
 For every new main-chat task, apply $astra-autoroute.
@@ -100,12 +130,18 @@ subagent at the selected effort when supported and permitted.
 Workers must never route again. Disclose any fallback and verify the result.
 ```
 
-Start a new chat and repeat the quick-start question without the skill name. Both opening lines should still appear. Higher-priority instructions and client restrictions can override this workflow.
+Open a new chat and send the same question **without the skill name**.
+
+```text
+Explain what git status --short shows. Do not run any commands.
+```
+
+If both opening lines appear, automatic mode is working. Your Codex client and higher-priority instructions can limit what the skill can do.
 
 <details>
-<summary><strong>Optional · Set Astra Low as your main-chat default</strong></summary>
+<summary><strong>Optional · Start your main chat with Astra Low</strong></summary>
 
-If supported, select Astra Low in your client or edit these top-level values in your Codex `config.toml`. Keep them above section headers and update existing keys in place. The skill never edits your settings.
+If available, choose Astra Low in Codex. You can also set these values in your Codex `config.toml` file. Put them above the first section heading and edit existing entries in place. The skill leaves these settings up to you.
 
 ```toml
 model = "gpt-6.3-astra"
@@ -114,82 +150,104 @@ model_reasoning_effort = "low"
 
 </details>
 
+## Routing guide
+
+AutoRoute picks the lowest level likely to do the job reliably. What matters most is how much is unknown, what the task depends on and what could go wrong. Even a short request can deserve careful investigation.
+
+| Level | Example task |
+| --- | --- |
+| **Low** | Explain a command or fix a typo. |
+| **Medium** | Add a CSV export using an existing example. |
+| **High** | Find out why some orders get charged twice. |
+| **XHigh** | Trace a slowdown across an API, a queue and a database. |
+| **Max** | Plan a move across several regions while keeping a way to undo each step. |
+| **Ultra** | Work through an exceptional design problem where several systems must meet competing requirements. |
+
+You can ask for a specific level or worker model. Codex follows your choice when your setup allows it.
+
+<details>
+<summary><strong>What happens during a task?</strong></summary>
+
+1. **Read the request.** Codex keeps exact names, paths, numbers and limits. Asking a question gives it permission to answer. Any changes still need your authorization.
+2. **Show the plan.** Codex states the effort and restates the task in English, leaving out secrets.
+3. **Do the work.** Low stays in the main chat. Above Low, Codex asks one worker when available. It passes only the details needed for that assignment. The main chat handles sensitive steps, interaction with your screen and final review.
+4. **Adjust if needed.** If new evidence makes the task harder, Codex finishes or stops the first worker before assigning the remaining work at a higher level.
+5. **Check the result.** Codex compares the outcome with your request and corrections, checks what was most likely to go wrong and tells you what it could not verify.
+
+When supported, Codex requests the matching lowercase `reasoning_effort` and `fork_turns: "none"`. The worker gets a separate assignment and cannot delegate again under the skill’s instructions.
+
+</details>
+
+### Token use
+
+A worker needs its own instructions and context. That can increase token use, especially for small tasks. AutoRoute favors Low and Medium. It has no hard token limit or guaranteed savings. To compare similar tasks, count usage in both the main chat and the worker. The [local dashboard](#local-dashboard) can help.
+
 ## Profiles
 
-| Profile | When the choice is close |
+A profile helps Codex choose between two levels that both look reasonable. **Balanced** is the default. All three profiles keep your limits and permissions in place.
+
+| Profile | How Codex decides |
 | --- | --- |
-| Economy | Try a focused check before spending more effort. |
-| Balanced (default) | Raise effort when a concrete risk warrants it. |
-| Quality | Add independent scrutiny for mistakes that are hard to reverse. |
+| **Economy** | Try a quick check before moving up a level. |
+| **Balanced** | Move up when a specific risk or dependency calls for it. |
+| **Quality** | Take extra care when a mistake would be hard to spot or undo. Check for that mistake separately. |
 
-Try `$astra-autoroute Economy: fix only the heading typo` or `$astra-autoroute Quality: review this migration for data loss. No edits.` To persist a preference, add `Use the Economy profile for Astra AutoRoute.` to your instructions.
+For one task, include the profile in your message.
 
-Workers inherit the current model where supported. To keep the original Astra-only behavior, add `Use only gpt-6.3-astra for AutoRoute workers. If unavailable, work locally and report the fallback.` Or specify another supported worker model in your request. The available effort levels depend on your client and model.
+```text
+$astra-autoroute Quality: Review this migration for data loss. No edits.
+```
+
+To make a profile your default, add a line like `Use the Economy profile for Astra AutoRoute.` to your `AGENTS.md`.
+
+<details>
+<summary><strong>Choose a worker model</strong></summary>
+
+Workers use the main chat’s model by default when supported. You can name another supported model in your request. Available levels vary by model and client.
+
+To use only Astra for workers, add this instruction to `AGENTS.md`.
+
+```text
+Use only gpt-6.3-astra for AutoRoute workers. If unavailable, work locally and report the fallback.
+```
+
+</details>
 
 ## Local dashboard
 
-From a repository checkout, point the optional Python 3.10+ tool at a folder of selected Codex session logs. Replace the example path with your own.
+The optional dashboard helps you compare the levels Codex announced, the worker sessions recorded in your logs and the tokens used.
+
+1. Download or clone this repository. You’ll need Python 3.10 or newer.
+2. Put the Codex session logs you want to review in a folder called `selected-sessions` at the top of the repository, or use your own folder path below.
+3. Open a terminal at the top of the repository and run this command.
 
 ```sh
 python skills/astra-autoroute/scripts/dashboard.py --sessions ./selected-sessions --output report.html
 ```
 
-Open `report.html` locally. Compare announced targets, observed sessions and logged usage. No ongoing collection is required. Keep private logs out of issues and commits. [Dashboard guide](skills/astra-autoroute/references/dashboard.md) · [Benchmark results](BENCHMARKS.md)
+Open `report.html` in your browser. The tool runs locally when you ask. Keep the logs and report private and out of commits and issues.
 
-## Routing guide
-
-AutoRoute chooses the lowest effort likely to finish reliably. A batch of predictable edits can stay at Low. A single sentence about duplicate charges may warrant High.
-
-| Target | Example | Execution |
-| --- | --- | --- |
-| **Low** | Explain a flag or fix a typo | Main chat |
-| **Medium** | Add a CSV export using an existing pattern | One worker |
-| **High** | Diagnose intermittent duplicate payments | One worker |
-| **XHigh** | Trace latency across a queue, database and API | One worker |
-| **Max** | Plan a multi-region migration with interacting rollback constraints | One worker |
-| **Ultra** | Resolve an exceptional design problem with competing system-wide guarantees | One worker |
-
-These are examples. Uncertainty, dependencies and consequences matter. Explicit user preferences take priority within the available capabilities.
-
-1. **Interpret.** Preserve literal names, paths, numbers, exclusions and corrections. Identify what success looks like and what must stay unchanged.
-2. **Restate.** Show the target and a concise English version of the task. Omit secrets. A question stays a question.
-3. **Route.** For delegated work, request the allowed model with the corresponding lowercase `reasoning_effort` and `fork_turns: "none"`. The worker gets a focused assignment. The main chat retains sensitive operations, shared UI and final review.
-4. **Adapt.** If the task gets harder, finish or stop the first worker and escalate only the unresolved part. Reassess every new task independently.
-5. **Verify.** Compare the outcome with the original request, check the likeliest failure and report anything still unverified.
-
-### Token use
-
-Delegation adds a worker prompt, context and coordination. It can cost more than direct execution, especially for small tasks. The skill favors Low and Medium and avoids duplicate work. It provides no fixed savings percentage or hard token cap. Compare total usage across the main chat and workers on similar tasks to measure the effect.
-
-## Try it
-
-| Prompt | What to look for |
-| --- | --- |
-| “Explain this regex. Don't edit anything.” | A simple pattern gets a direct explanation with no edits. |
-| “Add pagination using our API conventions. Keep response fields unchanged.” | The restatement preserves compatibility. Look for a Medium worker if this is routine. |
-| “Why do two workers sometimes charge the same order? Investigate only.” | The investigation stays read-only. Concurrency and financial impact justify deeper analysis. |
-| “Now just fix the typo in the heading.” | A new, straightforward task returns to Low. |
+[Dashboard guide](skills/astra-autoroute/references/dashboard.md) · [Benchmark results](BENCHMARKS.md)
 
 ## Troubleshooting
 
-**The selector still says Low.** Expected. The opening announces a routing choice. Check subagent activity or a successful launch confirmation to verify that a worker ran.
+| What happened? | What to do |
+| --- | --- |
+| **The model selector still shows Low.** | Your main chat keeps its settings. Check the worker activity or the launch confirmation to see whether a worker started. |
+| **Codex can’t use the requested level.** | Codex tells you if it uses the closest supported effort on the allowed model or handles the task in chat. If you require an exact setting, it reports what prevents that choice. |
+| **The two opening lines are missing.** | Start a message with `$astra-autoroute`. Check for duplicate skill folders and restart Codex. For automatic mode, check that the instructions file applies to this project. |
 
-**A level is unavailable.** The skill requests the nearest supported effort on the allowed model or falls back to local work and reports the change. It does not silently select another worker model.
+**To update**, review the new version and replace the installed `astra-autoroute` folder. Start a new chat.
 
-**The header is missing.** Try explicit invocation, check for duplicate skill folders and restart Codex. For automatic mode, confirm that the rule is in scope for the current project.
-
-**Update or uninstall.** Replace the installed folder with a reviewed newer copy to update. To uninstall, remove only that folder and the automatic-mode block you added. Restore your previous model settings if you changed them. Start a fresh session.
+**To uninstall**, remove only that skill folder and the automatic mode instructions you added. Restore your previous model settings if you changed them. Start a new chat.
 
 ## References and feedback
 
-[Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+Did Codex choose too much or too little effort? [Open an issue](https://github.com/Trollmego/astra-autoroute/issues/new) with a safe example, the level you expected, the level you saw and your Codex version. Leave out credentials, private code and chat logs.
 
-[Codex skills](https://developers.openai.com/codex/skills/) · [Subagents](https://developers.openai.com/codex/subagents/) · [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) · [Configuration](https://developers.openai.com/codex/config-reference/)
-
-If a task gets routed too high or too low, [open an issue](https://github.com/Trollmego/astra-autoroute/issues/new) with a sanitized prompt, expected level, observed level and client version. Leave out credentials, private code and chat logs.
-
-<p align="center"><strong>Did AutoRoute catch a missed detail?</strong> Star the repository to help other Codex users find it.</p>
+- **Project** · [Skill instructions](skills/astra-autoroute/SKILL.md) · [Interface settings](skills/astra-autoroute/agents/openai.yaml) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+- **Codex documentation** · [Skills](https://developers.openai.com/codex/skills/) · [Subagents](https://developers.openai.com/codex/subagents/) · [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) · [Configuration](https://developers.openai.com/codex/config-reference/)
 
 ---
 
-Astra AutoRoute is an independent community project. The package contains [instructions](skills/astra-autoroute/SKILL.md) and [UI metadata](skills/astra-autoroute/agents/openai.yaml). The optional dashboard runs locally. The package includes no proxy, background service, API key handling or telemetry.
+Astra AutoRoute is an independent community project. The skill includes no proxy, background service, API key handling or telemetry.

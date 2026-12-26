@@ -1,20 +1,59 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Astra AutoRoute · Prompt refinement and effort routing for Codex</title>
-<meta name="description" content="See what Codex understood. Route each task by difficulty and review token usage locally.">
-<meta property="og:title" content="Astra AutoRoute for Codex"><meta property="og:description" content="Inspect the refined prompt and the selected effort before work begins."><meta property="og:type" content="website"><meta property="og:image" content="https://trollmego.github.io/astra-autoroute/social.png"><meta name="twitter:card" content="summary_large_image">
+<title>Astra AutoRoute · See what Codex understood</title>
+<meta name="description" content="See how Codex reads your request and chooses how much effort to use.">
+<meta property="og:title" content="Astra AutoRoute for Codex"><meta property="og:description" content="See what Codex plans to do and how much effort it will use."><meta property="og:type" content="website"><meta property="og:image" content="https://trollmego.github.io/astra-autoroute/social.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f3f6ff;font:18px/1.55 system-ui,sans-serif;--mint:#56e5c2;--muted:#b4c1dc;--line:#2d3852}main{width:min(1120px,90%);margin:auto}a{color:var(--mint);text-underline-offset:5px}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}nav,footer{padding:24px 0;font-size:16px}nav{border-bottom:1px solid var(--line)}nav b{display:flex;align-items:center;gap:14px}nav a,footer a{text-decoration:none}a:hover{text-decoration:underline}header{padding:76px 0 54px}h1,h2{letter-spacing:-.055em;line-height:1.06;margin:0}h1{font-size:clamp(45px,7vw,92px)}h2{font-size:clamp(34px,4vw,55px)}em{font-style:normal;color:var(--mint)}p{color:var(--muted);max-width:660px}header p{font-size:clamp(18px,2vw,23px);margin:28px 0 35px}button,.btn{background:var(--mint);color:#081724;padding:13px 20px;font:bold 16px system-ui;border:0;border-radius:10px;text-decoration:none;cursor:pointer}button:hover,.btn:hover{background:#9ff4df;text-decoration:none}header .row{justify-content:flex-start;gap:30px}video{width:100%;display:block;border:1px solid var(--line);border-radius:20px;background:#0b1020}small{color:var(--muted);font-size:14px}section{margin:76px 0;border-top:1px solid var(--line);padding-top:44px}article{display:grid;grid-template-columns:1fr 1fr;gap:50px}article p{margin-top:0}article strong{color:white}code,.tag{font:16px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.tag{display:block;letter-spacing:.1em;color:#b1a0ff;margin-bottom:16px}.command{border:1px solid var(--line);border-radius:12px;background:#131c32;padding:18px;margin:22px 0;display:flex;gap:20px;align-items:center;justify-content:space-between}footer{border-top:1px solid var(--line)}@media(max-width:740px){article{grid-template-columns:1fr;gap:22px}.command{align-items:flex-start;flex-direction:column}header{padding:48px 0}nav{font-size:14px}nav .row{gap:12px}section{margin:45px 0}code{font-size:14px}}
+
+header{display:grid;grid-template-columns:1fr 1.13fr;gap:5%;align-items:center;padding:85px 0 36px}
+h1{font-size:clamp(48px,6vw,82px)}
+.sample{--accent:var(--mint);background:#111a2d;border:1px solid #34405b;border-radius:23px;padding:24px;box-shadow:0 24px 80px #03071688}
+.choices{display:flex;gap:4px;padding:5px;background:#090f1d;border-radius:13px}
+.choices button{flex:1;padding:12px 0;color:#c6d2eb;background:transparent;font-size:15px}
+.choices button:hover{background:#25334c}
+.choices button[aria-pressed=true],.effort strong{background:var(--accent);color:#0b1020}
+#result{padding:22px 6px 0}
+#result b{color:var(--accent);font-size:15px}
+#result p{font-size:21px;margin:5px 0 20px;color:white;line-height:1.4}
+.effort{display:flex;gap:16px;align-items:center;padding-top:20px;border-top:1px solid var(--line);font-size:16px;color:#d1dcee}
+.effort strong{padding:6px 15px;border-radius:8px}
+video{margin:28px 0 10px}
+@media(max-width:900px){header{grid-template-columns:1fr;gap:36px;padding:46px 0 0}.sample{padding:14px}.choices button{font-size:14px}#result p{font-size:18px}header .row{gap:18px;font-size:16px}nav b{gap:6px}nav svg{width:25px}.effort{font-size:15px}nav{gap:8px}}
 </style></head><body><main>
 <nav><b><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 10H19L35 2" stroke="#56e5c2"/><path d="M2 18H35" stroke="#b1a0ff"/><path d="M2 26H19L35 34" stroke="#ffac75"/></svg>Astra AutoRoute</b><div class="row"><a href="#install">Install</a><a href="https://github.com/Trollmego/astra-autoroute">GitHub ↗</a></div></nav>
-<header><span class="tag">CODEX SKILL &nbsp; / &nbsp; V1.0</span><h1>See the prompt.<br><em>Check the effort.</em></h1>
-<p>AutoRoute restates your request and selects a reasoning level before Codex starts work. Catch a missed constraint while it’s still easy to fix.</p>
-<div class="row"><a class="btn" href="#install">Get AutoRoute ↓</a><a href="#demo">Watch the 30-second demo</a></div></header>
-<video id="demo" controls playsinline preload="none" poster="social.png" src="autoroute.mp4" aria-label="Silent walkthrough of three example routing decisions"></video>
-<small>Illustrative demo · A typo stays in chat, a CSV export targets Medium, and a read-only payment investigation targets High.</small>
-<section id="install"><span class="tag">01 / INSTALL</span><h2>One prompt in Codex</h2><p>Copy this into a chat with the skill installer available. Review the source before installing, then start a new chat.</p>
+<header>
+<div><span class="tag">FREE TOOL FOR CODEX</span>
+<h1>Did Codex<br> <em>get it right?</em></h1>
+<p>Before work starts, Astra AutoRoute shows you what Codex understood and how much effort it plans to use.</p>
+<div class="row"><a class="btn" href="#install">Get started ↓</a><a href="#demo">Watch the demo</a></div></div>
+<div class="sample">
+<div class="choices" role="group" aria-label="Choose an example"><button aria-pressed="true">Fix a typo</button><button aria-pressed="false">Export a file</button><button aria-pressed="false">Find a bug</button></div>
+<div id="result" aria-live="polite">
+<b>You ask</b><p>Fix the typo in the title only.</p>
+<b>Codex understands</b><p>Correct the spelling in the title. Leave the rest of the page alone.</p>
+<div class="effort"><strong>Low</strong><span>One small change that’s easy to check.</span></div></div></div>
+</header>
+<section id="demo"><span class="tag">30-SECOND VIDEO</span><h2>See three examples</h2>
+<p>Watch how the effort changes from a quick spelling fix to finding out why someone was charged twice.</p>
+<video controls playsinline preload="none" poster="social.png" src="autoroute.mp4" aria-label="Silent demo of three examples"></video>
+<small>These examples show how the skill works. The levels are suggested targets. Your main chat settings stay the same.</small></section>
+<section id="install"><span class="tag">SETUP</span><h2>Install in Codex</h2><p><strong>1.</strong> Copy this line and send it in Codex. You’ll need the built-in skill installer.</p>
 <div class="command"><code>$skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/skills/astra-autoroute</code><button type="button" aria-live="polite">Copy</button></div>
-<p>Try <code>$astra-autoroute Explain this diff. No edits.</code></p><a href="https://github.com/Trollmego/astra-autoroute#automatic-mode">Enable it for every task →</a></section>
-<section><article><div><span class="tag">02 / PROFILES</span><h2>Decide when to<br>spend more effort.</h2></div><div><p><strong>Economy</strong> favors a smaller check before escalating.</p><p><strong>Balanced</strong> weighs uncertainty and risk. It’s the default.</p><p><strong>Quality</strong> adds scrutiny when a mistake would be hard to catch or reverse.</p><p>Easy tasks stay in the main chat. Higher targets request one compatible worker when permitted. The main selector stays unchanged.</p></div></article></section>
-<section><article><div><span class="tag">03 / MEASURE</span><h2>Check your own<br>token counts.</h2></div><div><p>Generate a local report from selected Codex logs. No account connection or upload required for the report.</p><p>Our six direct runs found no savings on three tiny tasks. Delegation can add overhead.</p><div class="row"><a href="https://github.com/Trollmego/astra-autoroute/blob/main/skills/astra-autoroute/references/dashboard.md">Dashboard guide</a><a href="https://github.com/Trollmego/astra-autoroute/blob/main/BENCHMARKS.md">Read the measurements</a></div></div></article></section>
-<footer><small>Independent community project by Trollmego · MIT</small><a href="https://github.com/Trollmego/astra-autoroute/issues/new/choose">Report a routing issue ↗</a></footer>
-</main><script>document.querySelector('button').onclick=async function(){const c=document.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);this.textContent='Copied!'}catch{const r=document.createRange();r.selectNodeContents(c);window.getSelection().removeAllRanges();window.getSelection().addRange(r);this.textContent='Text selected'}setTimeout(()=>this.textContent='Copy',2500)}</script></body></html>
+<p><strong>2.</strong> After installation, open a new chat in a project with changes. Send <code>$astra-autoroute Explain my changes. Don’t edit anything.</code></p><a href="https://github.com/Trollmego/astra-autoroute#automatic-mode">Use AutoRoute in every chat →</a></section>
+<section><article><div><span class="tag">PREFERENCES</span><h2>Which mode<br> should I use?</h2></div><div><p><strong>Economy</strong> starts with a quick check and uses more effort if needed.</p><p><strong>Balanced</strong> is the default. It picks the lowest level that can reliably do the job.</p><p><strong>Quality</strong> takes extra care when a mistake would be hard to spot or undo.</p><p>Easy tasks stay in the main chat. For harder tasks, Codex can ask a second AI assistant for help if your setup allows it.</p></div></article></section>
+<section><article><div><span class="tag">USAGE</span><h2>Does it save<br> tokens?</h2></div><div><p>Tokens are the small pieces of text Codex reads and writes. Our small test found no savings. A second assistant can use extra tokens.</p><p>You can check your own usage with the optional dashboard. It reads only the logs you choose and keeps the report on your computer.</p><div class="row"><a href="https://github.com/Trollmego/astra-autoroute/blob/main/skills/astra-autoroute/references/dashboard.md">Dashboard guide</a><a href="https://github.com/Trollmego/astra-autoroute/blob/main/BENCHMARKS.md">See the test results</a></div></div></article></section>
+<footer><small>Independent community project by Trollmego · MIT</small><a href="https://github.com/Trollmego/astra-autoroute/issues/new/choose">Report a problem ↗</a></footer>
+</main><script>const panel=document.querySelector('#result');
+const fields=panel.querySelectorAll('p,strong,span');
+const choices=document.querySelectorAll('.choices button');
+const examples=[
+ Array.from(fields,x=>x.textContent),
+ ['Add CSV export. Keep the same columns.','Let people save the table as a CSV file. Keep the column names and order.','Medium','The new file needs to match the table.'],
+ ['Why was I charged twice? Don’t edit anything.','Look for the cause of the double charge. Explain it without changing any files.','High','Several steps in the payment process could be involved.']
+];
+choices.forEach((btn,i)=>btn.onclick=()=>{
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ panel.parentElement.style.setProperty('--accent',['#56e5c2','#b1a0ff','#ffac75'][i]);
+ fields.forEach((f,j)=>f.textContent=examples[i][j]);
+});
+document.querySelector('.command button').onclick=async function(){const c=document.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);this.textContent='Copied!'}catch{const r=document.createRange();r.selectNodeContents(c);window.getSelection().removeAllRanges();window.getSelection().addRange(r);this.textContent='Text selected'}setTimeout(()=>this.textContent='Copy',2500)}</script></body></html>
