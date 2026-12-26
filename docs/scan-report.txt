@@ -1,0 +1,30 @@
+Astra AutoRoute v1.0.0 | Local ClamAV scan of the GitHub release ZIP and extracted files
+SHA-256: ef0f7bbf79b6d1bf2390fbbb66ec5b66e03a95d13a7d8aa53f1b0a3c8c9aefbf
+astra-autoroute.zip: OK
+files\assets\autoroute-demo.gif: OK
+files\BENCHMARKS.md: OK
+files\CONTRIBUTING.md: OK
+files\guides\ar.md: OK
+files\guides\es.md: OK
+files\guides\zh-CN.md: OK
+files\Install-Windows.cmd: OK
+files\LICENSE: OK
+files\measurements.csv: OK
+files\README.md: OK
+files\skills\astra-autoroute\agents\openai.yaml: OK
+files\skills\astra-autoroute\references\dashboard.md: OK
+files\skills\astra-autoroute\scripts\dashboard.html: OK
+files\skills\astra-autoroute\scripts\dashboard.py: OK
+files\skills\astra-autoroute\SKILL.md: OK
+
+----------- SCAN SUMMARY -----------
+Known viruses: 3628216
+Engine version: 1.5.5
+Scanned directories: 8
+Scanned files: 16
+Infected files: 0
+Data scanned: 2.07 MiB
+Data read: 1.91 MiB (ratio 1.08:1)
+Time: 16.311 sec (0 m 16 s)
+Start Date: 2026:12:26 09:59:01
+End Date:   2026:12:26 09:59:17
