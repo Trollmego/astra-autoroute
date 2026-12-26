@@ -1,36 +1,60 @@
-# Astra AutoRoute
+<h1 align="center">Astra AutoRoute</h1>
 
-**See what Codex understood and how much reasoning it plans to use before it starts.**
+<p align="center">
+  <strong>See how Codex understood your request before it starts work.</strong><br>
+  Simple tasks stay in chat. Harder tasks go to one Astra worker when available.
+</p>
 
-[Install](#install) · [Automatic mode](#automatic-mode) · [Routing guide](#routing-guide) · [Try it](#try-it) · [Troubleshooting](#troubleshooting)
+<p align="center">
+  <a href="skills/astra-autoroute/SKILL.md"><img alt="Read the Codex skill" src="https://img.shields.io/badge/Codex-read%20the%20skill-0F766E?style=flat-square"></a>
+  <a href="#routing-guide"><img alt="Six reasoning levels" src="https://img.shields.io/badge/reasoning-Low%20to%20Ultra-6554C0?style=flat-square"></a>
+  <a href="https://github.com/Trollmego/astra-autoroute/archive/refs/heads/main.zip"><img alt="Download the ZIP" src="https://img.shields.io/badge/download-ZIP-2563EB?style=flat-square"></a>
+</p>
 
-Write a request in your own words, even across languages.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#automatic-mode">Automatic mode</a> ·
+  <a href="#routing-guide">Routing guide</a> ·
+  <a href="#try-it">Try it</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
 
-> 3adel el export 3ashan yefta7 fe Excel bas mat8ayarsh el columns
+<p align="center">
+  <img src="assets/autoroute-demo.gif" width="860" alt="AutoRoute handles a typo directly at Low, assigns a CSV export to a Medium worker and sends a duplicate payment investigation to a High worker."><br>
+  <sub>Illustrative animation · Three requests, three routing decisions</sub>
+</p>
 
-AutoRoute makes the interpretation visible immediately.
+## What you see
+
+Start with a request in your own words.
+
+> Make the export open in Excel without changing any columns.
+
+AutoRoute opens the task with two lines.
 
 > **Selected reasoning level: Medium (worker target).**
 >
 > **Refined prompt:** Make the export open correctly in Excel while preserving column names, order and data.
 
-Codex proceeds unless a missing detail affects correctness, safety or permission. In this example, it should inspect the export before deciding whether the cause is encoding, delimiters or something else.
+You can spot a missed constraint immediately. Codex continues unless a missing detail affects correctness, safety or permission. Here, it should inspect the export before deciding whether the cause is encoding, delimiters or something else.
 
-### What runs
-
-This [Codex skill](skills/astra-autoroute/SKILL.md) consists of readable instructions and UI metadata. Easy work stays in the main chat. For harder tasks, Codex requests one GPT-6.3 Astra worker at the chosen effort. **The main chat keeps its configured model and effort.** There is no proxy, background service, API key handling or telemetry in this package.
+> [!NOTE]
+> **Your main chat keeps its configured model and effort.** A worker target tells you what Codex plans to request. Codex confirms a successful launch separately and reports any fallback.
 
 ## Install
 
 Use a Codex client with skills support. Full routing also requires permission to spawn subagents and access to `gpt-6.3-astra` at the chosen effort. Availability varies by account and client.
 
-**With the Codex skill installer**, send this message in Codex.
+**1. Send this to Codex using the skill installer.**
 
 ```text
 $skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/skills/astra-autoroute
 ```
 
-**Manual installation** — [Download the ZIP](https://github.com/Trollmego/astra-autoroute/archive/refs/heads/main.zip), extract it and copy the inner `skills/astra-autoroute` folder to **one** location.
+<details>
+<summary><strong>Prefer to install manually?</strong></summary>
+
+[Download the ZIP](https://github.com/Trollmego/astra-autoroute/archive/refs/heads/main.zip), extract it and copy the inner `skills/astra-autoroute` folder to **one** location.
 
 | Scope | Destination |
 | --- | --- |
@@ -38,13 +62,17 @@ $skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/
 | All projects on macOS or Linux | `~/.agents/skills/astra-autoroute/` |
 | All projects on Windows | `%USERPROFILE%\.agents\skills\astra-autoroute\` |
 
-The destination should contain `SKILL.md` and `agents/openai.yaml` directly. Start a fresh session and try an explicit request.
+The destination should contain `SKILL.md` and `agents/openai.yaml` directly.
+
+</details>
+
+**2. Open a new chat and try a read-only request.**
 
 ```text
 $astra-autoroute Explain what git status --short shows. Do not run any commands.
 ```
 
-Expect a Low label, a one-line restatement and a direct explanation.
+Look for **Low**, a one-line restatement and a direct explanation. Codex should run no commands.
 
 ## Automatic mode
 
@@ -60,16 +88,21 @@ Workers must never route again. Disclose any fallback and verify the result.
 
 Start a new chat and repeat the quick-start question without the skill name. Both opening lines should still appear. Higher-priority instructions and client restrictions can override this workflow.
 
-**Optional main-chat default** — To align direct work with the Low label, select Astra Low in your client or edit these top-level values in your Codex `config.toml` if supported. Keep them above section headers and avoid duplicate keys. The skill never edits your settings.
+<details>
+<summary><strong>Optional · Set Astra Low as your main-chat default</strong></summary>
+
+If supported, select Astra Low in your client or edit these top-level values in your Codex `config.toml`. Keep them above section headers and update existing keys in place. The skill never edits your settings.
 
 ```toml
 model = "gpt-6.3-astra"
 model_reasoning_effort = "low"
 ```
 
+</details>
+
 ## Routing guide
 
-Choose the lowest effort likely to finish reliably. A long batch of predictable edits can be easy. A one-line request about a payment race condition can be difficult.
+AutoRoute chooses the lowest effort likely to finish reliably. A batch of predictable edits can stay at Low. A single sentence about duplicate charges may warrant High.
 
 | Target | Example | Execution |
 | --- | --- | --- |
@@ -117,4 +150,8 @@ Delegation adds a worker prompt, context and coordination. It can cost more than
 
 If a task gets routed too high or too low, [open an issue](https://github.com/Trollmego/astra-autoroute/issues/new) with a sanitized prompt, expected level, observed level and client version. Leave out credentials, private code and chat logs.
 
-Independent community project. If AutoRoute helps you catch a misunderstanding early, a GitHub star helps others find it.
+<p align="center"><strong>Did AutoRoute catch a missed detail?</strong> Star the repository to help other Codex users find it.</p>
+
+---
+
+Astra AutoRoute is an independent community project. The package contains [instructions](skills/astra-autoroute/SKILL.md) and [UI metadata](skills/astra-autoroute/agents/openai.yaml). It includes no proxy, background service, API key handling or telemetry.
