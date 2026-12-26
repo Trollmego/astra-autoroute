@@ -1,27 +1,54 @@
-<h1 align="center">Astra AutoRoute</h1>
+<p align="center">
+  <a name="astra-autoroute" href="https://trollmego.github.io/astra-autoroute/"><img src="assets/hero.svg" width="100%" alt="Astra AutoRoute"></a>
+</p>
 
 <p align="center">
-  <strong>Ask Codex in your own words. See what it understood before it starts.</strong><br>
-  This skill helps Codex choose how much effort to spend on each request.
+  AutoRoute shows your request in plain English and suggests how much effort to use.<br>
+  Simple tasks stay in your chat. For harder tasks, Codex can ask a second assistant for help.
 </p>
 
 <p align="center">
   <a href="skills/astra-autoroute/SKILL.md"><img alt="Read the Codex skill" src="https://img.shields.io/badge/Codex-read%20the%20skill-0F766E?style=flat-square"></a>
   <a href="#routing-guide"><img alt="Six reasoning levels" src="https://img.shields.io/badge/reasoning-Low%20to%20Ultra-6554C0?style=flat-square"></a>
-  <a href="https://trollmego.github.io/astra-autoroute/#download"><img alt="Download the ZIP" src="https://img.shields.io/badge/download-checked%20ZIP-2563EB?style=flat-square"></a>
+  <a href="https://trollmego.github.io/astra-autoroute/#download"><img alt="Check and download the release ZIP" src="https://img.shields.io/badge/download-checked%20ZIP-2563EB?style=flat-square"></a>
+  <a href="docs/scan-report.txt"><img alt="ClamAV detected 0 threats in v1.0.0. Read the scan report." src="https://img.shields.io/badge/ClamAV-0%20threats%20detected-167045?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-475569?style=flat-square"></a>
 </p>
 
 <p align="center">
+  Scan results cover the <a href="https://trollmego.github.io/astra-autoroute/#download">v1.0.0 release ZIP</a> and all 15 files inside.
+  <a href="docs/scan-report.txt">Scan report and SHA-256</a><br>
+  <strong>English</strong> · <a href="guides/ar.md">العربية</a> · <a href="guides/es.md">Español</a> · <a href="guides/zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> · <a href="#demo">Demo</a> ·
   <a href="#install">Install</a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#automatic-mode">Automatic mode</a> ·
   <a href="#routing-guide">How it works</a> ·
-  <a href="#profiles">Profiles</a> · <a href="#troubleshooting">Help</a>
+  <a href="#profiles">Profiles</a> · <a href="#local-dashboard">Dashboard</a> ·
+  <a href="#troubleshooting">Help</a> · <a href="#references-and-feedback">Docs</a>
 </p>
 
+## Quick start
+
+Paste this into a Codex chat that supports skills.
+
+```text
+$skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/skills/astra-autoroute
+```
+
+Open a **new chat** and try `$astra-autoroute Explain what git status --short shows. Do not run any commands.` Look for **Low**, a short restatement and an explanation.
+
+[Windows and other install options](#install) · [Use AutoRoute on every task](#automatic-mode) · [Website and video](https://trollmego.github.io/astra-autoroute/)
+
+## Demo
+
+See how Codex handles a typo, a CSV export and a duplicate payment. [Read the examples](#try-it) or [play the demo with pause and replay controls](https://trollmego.github.io/astra-autoroute/steps.html).
+
 <p align="center">
-  <a href="https://trollmego.github.io/astra-autoroute/steps.html"><img src="assets/autoroute-demo.gif" width="860" alt="Low fixes a typo in the title only. Medium exports a CSV with the same columns. High investigates duplicate payments without making edits."></a><br>
-  <strong><a href="https://trollmego.github.io/astra-autoroute/steps.html">▶ Open the demo to pause, replay or skip to an example</a></strong>
+  <a href="https://trollmego.github.io/astra-autoroute/steps.html"><img src="assets/autoroute-demo.gif" width="860" alt="Low fixes a typo in the title only. Medium exports a CSV with the same columns. High investigates duplicate payments without making edits."></a>
 </p>
 
 <details>
@@ -36,10 +63,10 @@
 </details>
 
 <p align="center">
-  <a href="https://trollmego.github.io/astra-autoroute/">Website and video</a> ·
   <a href="https://github.com/Trollmego/astra-autoroute/releases/latest">Latest release</a> ·
-  <a href="BENCHMARKS.md">Benchmarks</a><br>
-  English · <a href="guides/ar.md">العربية</a> · <a href="guides/es.md">Español</a> · <a href="guides/zh-CN.md">简体中文</a>
+  <a href="BENCHMARKS.md">Benchmarks</a> ·
+  <a href="skills/astra-autoroute/references/dashboard.md">Dashboard guide</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 ## What you see
@@ -66,13 +93,7 @@ You need a version of Codex that supports skills. To use workers, your setup als
 
 ### 1. Choose one way to install
 
-**In Codex**, paste this into a chat and send it.
-
-```text
-$skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/skills/astra-autoroute
-```
-
-[Copy the installer prompt from the website](https://trollmego.github.io/astra-autoroute/#install)
+**In Codex**, use the [quick start](#quick-start) or [copy the installer prompt from the website](https://trollmego.github.io/astra-autoroute/#install).
 
 **On Windows**
 

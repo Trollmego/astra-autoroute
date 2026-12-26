@@ -19,13 +19,19 @@ h1{font-size:clamp(48px,6vw,82px)}
 .effort strong{padding:6px 15px;border-radius:8px}
 video{margin:28px 0 10px}
 @media(max-width:900px){header{grid-template-columns:1fr;gap:36px;padding:46px 0 0}.sample{padding:14px}.choices button{font-size:14px}#result p{font-size:18px}header .row{gap:18px;font-size:16px}nav b{gap:6px}nav svg{width:25px}.effort{font-size:15px}nav{gap:8px}}
+.trust{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:22px;font-size:15px}
+.trust a{color:#bad0e3}.trust a:last-child{color:var(--mint)}
+.guidegrid{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin:26px 0}
+.guidegrid a{padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:#ecf2ff}
+.guidegrid a:hover{color:var(--mint)}
+@media(max-width:650px){.guidegrid{grid-template-columns:1fr}nav .row{width:100%;margin-top:8px}.tag{font-size:13px}}
 </style></head><body><main>
-<nav><b><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 10H19L35 2" stroke="#56e5c2"/><path d="M2 18H35" stroke="#b1a0ff"/><path d="M2 26H19L35 34" stroke="#ffac75"/></svg>Astra AutoRoute</b><div class="row"><a href="#download">Download</a><a href="https://github.com/Trollmego/astra-autoroute">GitHub ↗</a></div></nav>
+<nav><b><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 10H19L35 2" stroke="#56e5c2"/><path d="M2 18H35" stroke="#b1a0ff"/><path d="M2 26H19L35 34" stroke="#ffac75"/></svg>Astra AutoRoute</b><div class="row"><a href="#install">Install</a><a href="#guide">Guides</a><a href="#download">Download</a><a href="https://github.com/Trollmego/astra-autoroute">GitHub ↗</a></div></nav>
 <header>
-<div><span class="tag">FREE TOOL FOR CODEX</span>
+<div><span class="tag">FREE CODEX SKILL · OPEN SOURCE</span>
 <h1>Did Codex<br> <em>get it right?</em></h1>
 <p>Before work starts, Astra AutoRoute shows you what Codex understood and how much effort it plans to use.</p>
-<div class="row"><a class="btn" href="#download">Get started ↓</a><a href="#demo">Watch the demo</a></div></div>
+<div class="row"><a class="btn" href="#install">Get started ↓</a><a href="#demo">Watch the demo</a></div><div class="trust"><a href="#download">Windows ZIP · v1.0.0</a> <a href="scan-report.txt">✓ ClamAV found no threats</a></div></div>
 <div class="sample">
 <div class="choices" role="group" aria-label="Choose an example"><button aria-pressed="true">Fix a typo</button><button aria-pressed="false">Export a file</button><button aria-pressed="false">Find a bug</button></div>
 <div id="result" aria-live="polite">
@@ -33,10 +39,13 @@ video{margin:28px 0 10px}
 <b>Codex understands</b><p>Correct the spelling in the title. Leave the rest of the page alone.</p>
 <div class="effort"><strong>Low</strong><span>One small change that’s easy to check.</span></div></div></div>
 </header>
+<section id="install"><span class="tag">QUICK START</span><h2>Install in Codex</h2><p><strong>1.</strong> Copy this line and send it in Codex. You’ll need the built-in skill installer.</p>
+<div class="command"><code>$skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/skills/astra-autoroute</code><button type="button" aria-live="polite">Copy</button></div>
+<p><strong>2.</strong> After installation, open a new chat in a project with changes. Send <code>$astra-autoroute Explain my changes. Don’t edit anything.</code></p><a href="https://github.com/Trollmego/astra-autoroute#automatic-mode">Use AutoRoute in every chat →</a> &nbsp; <a href="#download">Windows ZIP ↓</a></section>
 <section id="demo"><span class="tag">30-SECOND VIDEO</span><h2>See three examples</h2>
 <p>Watch how the effort changes from a quick spelling fix to finding out why someone was charged twice.</p>
 <video controls playsinline preload="none" poster="social.png" src="autoroute.mp4" aria-label="Silent demo of three examples"></video>
-<small>These examples show how the skill works. The levels are suggested targets. Your main chat settings stay the same.</small></section>
+<p><a href="steps.html">Pause on any example →</a></p><small>These examples show how the skill works. The levels are suggested targets. Your main chat settings stay the same.</small></section>
 <section id="download">
 <span class="tag">WINDOWS DOWNLOAD · V1.0.0</span>
 <h2>Check before you install</h2>
@@ -46,11 +55,16 @@ video{margin:28px 0 10px}
 <p id="status" role="status"></p>
 <small>Extract the ZIP and double-click Install-Windows.cmd. You can also scan the ZIP with your own antivirus.</small>
 </section>
-<section id="install"><span class="tag">SETUP</span><h2>Prefer to install in Codex?</h2><p><strong>1.</strong> Copy this line and send it in Codex. You’ll need the built-in skill installer.</p>
-<div class="command"><code>$skill-installer install https://github.com/Trollmego/astra-autoroute/tree/main/skills/astra-autoroute</code><button type="button" aria-live="polite">Copy</button></div>
-<p><strong>2.</strong> After installation, open a new chat in a project with changes. Send <code>$astra-autoroute Explain my changes. Don’t edit anything.</code></p><a href="https://github.com/Trollmego/astra-autoroute#automatic-mode">Use AutoRoute in every chat →</a></section>
 <section><article><div><span class="tag">PREFERENCES</span><h2>Which mode<br> should I use?</h2></div><div><p><strong>Economy</strong> starts with a quick check and uses more effort if needed.</p><p><strong>Balanced</strong> is the default. It picks the lowest level that can reliably do the job.</p><p><strong>Quality</strong> takes extra care when a mistake would be hard to spot or undo.</p><p>Easy tasks stay in the main chat. For harder tasks, Codex can ask a second AI assistant for help if your setup allows it.</p></div></article></section>
 <section><article><div><span class="tag">USAGE</span><h2>Does it save<br> tokens?</h2></div><div><p>Tokens are the small pieces of text Codex reads and writes. Our small test found no savings. A second assistant can use extra tokens.</p><p>You can check your own usage with the optional dashboard. It reads only the logs you choose and keeps the report on your computer.</p><div class="row"><a href="https://github.com/Trollmego/astra-autoroute/blob/main/skills/astra-autoroute/references/dashboard.md">Dashboard guide</a><a href="https://github.com/Trollmego/astra-autoroute/blob/main/BENCHMARKS.md">See the test results</a></div></div></article></section>
+<section id="guide"><span class="tag">GUIDES</span><h2>What would you like to do?</h2><div class="guidegrid">
+<a href="https://github.com/Trollmego/astra-autoroute#routing-guide">Understand effort levels ↗</a>
+<a href="https://github.com/Trollmego/astra-autoroute#automatic-mode">Set up automatic mode ↗</a>
+<a href="https://github.com/Trollmego/astra-autoroute#profiles">Compare the three modes ↗</a>
+<a href="https://github.com/Trollmego/astra-autoroute#local-dashboard">View your token usage ↗</a>
+<a href="https://github.com/Trollmego/astra-autoroute#troubleshooting">Fix a setup issue ↗</a>
+<a href="https://github.com/Trollmego/astra-autoroute/issues/new/choose">Suggest an improvement ↗</a>
+</div><div class="trust">Quick start <a href="https://github.com/Trollmego/astra-autoroute/blob/main/guides/ar.md">العربية</a> <a href="https://github.com/Trollmego/astra-autoroute/blob/main/guides/es.md">Español</a> <a href="https://github.com/Trollmego/astra-autoroute/blob/main/guides/zh-CN.md">简体中文</a></div></section>
 <footer><small>Independent community project by Trollmego · MIT</small><a href="https://github.com/Trollmego/astra-autoroute/issues/new/choose">Report a problem ↗</a></footer>
 </main><script>document.querySelector('#verify').onclick=async function(){
  const message=document.querySelector('#status');
