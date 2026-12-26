@@ -20,9 +20,20 @@
 </p>
 
 <p align="center">
-  <img src="assets/autoroute-demo.gif" width="860" alt="Low fixes a typo in the title only. Medium exports a CSV with the same columns. High investigates duplicate payments without making edits."><br>
-  <sub>Three example requests and the effort Codex might choose for each one.</sub>
+  <a href="https://trollmego.github.io/astra-autoroute/steps.html"><img src="assets/autoroute-demo.gif" width="860" alt="Low fixes a typo in the title only. Medium exports a CSV with the same columns. High investigates duplicate payments without making edits."></a><br>
+  <strong><a href="https://trollmego.github.io/astra-autoroute/steps.html">▶ Open the demo to pause, replay or skip to an example</a></strong>
 </p>
+
+<details>
+<summary><strong>Read all three examples here without animation</strong></summary>
+
+| You ask | Codex understands | Effort |
+| --- | --- | --- |
+| Fix the typo in the title only. | Correct the spelling in the title. Leave the rest of the page alone. | **Low** |
+| Add CSV export. Keep the same columns. | Let people save the table as a CSV file. Keep the column names and order. | **Medium** |
+| Why was I charged twice? Don’t edit anything. | Look for the cause of the double charge. Explain it without changing any files. | **High** |
+
+</details>
 
 <p align="center">
   <a href="https://trollmego.github.io/astra-autoroute/">Website and video</a> ·

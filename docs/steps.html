@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra AutoRoute · Read at your own pace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e1b;color:#f3f6ff;font:17px/1.5 system-ui,sans-serif}
+main{max-width:1120px;width:94%;margin:4vh auto}a{color:#56e5c2;text-underline-offset:4px}
+nav,section{display:flex;gap:12px;flex-wrap:wrap}nav{justify-content:space-between}
+video{display:block;width:100%;border:1px solid #34405b;border-radius:16px;margin:24px 0 16px}
+button{background:#182238;color:#56e5c2;padding:12px 20px;border:1px solid currentColor;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+button:nth-child(2){color:#b1a0ff}button:nth-child(3){color:#ffac75}button:hover{background:#293652}
+p{color:#c6d2eb} @media(max-width:600px){button{padding:9px 14px}section{gap:8px}main{margin:22px auto}}
+</style></head><body><main>
+<nav><strong>Astra AutoRoute</strong><a href="https://github.com/Trollmego/astra-autoroute">Back to GitHub</a></nav>
+<video controls playsinline preload="auto" src="steps.mp4" aria-label="Three examples of how Codex chooses an effort level"></video>
+<p>Press play to watch. Choose an example to pause on it.</p>
+<section aria-label="Pause on an example">
+<button>Low</button><button>Medium</button><button>High</button>
+</section>
+<p id="caption" aria-live="polite"></p>
+</main><script>
+const player=document.querySelector('video');
+const captions=['Fix the title typo only. Leave everything else alone.','Save the table as a CSV file. Keep the column names and order.','Find out why a payment happened twice. Don’t change any files.'];
+const update=()=>document.querySelector('#caption').textContent=captions[Math.min(2,Math.floor(player.currentTime/5.5))];
+player.addEventListener('timeupdate',update);
+document.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+  player.pause();
+  player.currentTime=i*5.5;
+  update();
+});
+update();
+</script></body></html>
