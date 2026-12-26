@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Click Preview task to see which request the demo checked, even when the level stays the same.
+
 - Compare the same request with and without AutoRoute in the README, then try it in your browser.
 
 - The project now appears as **Astra AutoRoute for Codex**. The repository link and `$astra-autoroute` command stay the same.

@@ -32,6 +32,8 @@ video{margin:28px 0 10px}
 #simulator .row{justify-content:flex-start;align-items:end}
 #simulator output{display:block;white-space:pre-line;overflow-wrap:anywhere;border-left:3px solid var(--mint);padding-left:18px;margin:26px 0;color:#dce6fc}
 #simulator .sample{margin:24px 0}
+#hint strong{display:block;color:var(--mint);margin-bottom:5px}
+#request[aria-invalid=true]{border-color:#ffb5aa}
 </style></head><body><main>
 <nav><b><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 10H19L35 2" stroke="#56e5c2"/><path d="M2 18H35" stroke="#b1a0ff"/><path d="M2 26H19L35 34" stroke="#ffac75"/></svg>Astra AutoRoute for Codex</b><div class="row"><a href="#install">Install</a><a href="#guide">Guides</a><a href="#download">Download</a><a href="https://github.com/Trollmego/astra-autoroute">GitHub ↗</a></div></nav>
 <header>
@@ -48,12 +50,12 @@ video{margin:28px 0 10px}
 </header>
 <section id="simulator"><span class="tag">LOCAL PREVIEW · V1.1</span><h2>Try your own task</h2>
 <p>This demo uses simple English keywords. It runs in your browser. Codex can choose a different level.</p>
-<form class="sample" id="previewForm">
+<form class="sample" id="previewForm" novalidate>
 <label>What do you want to do?<textarea required maxlength="2000" rows="2" id="request">Add CSV export. Keep the same columns.</textarea></label>
 <div class="row"><label>Profile<select id="mode"><option>Balanced</option><option>Economy</option><option>Quality</option></select></label>
 <label>Effort<select id="eff"><option>Auto</option><option>Low</option><option>Medium</option><option>High</option><option>XHigh</option><option>Max</option><option>Ultra</option></select></label>
-<button>Preview task →</button></div>
-<output id="hint" aria-live="polite"></output></form>
+<button type="submit">Preview task →</button></div>
+<output id="hint" for="request mode eff" aria-live="polite" aria-atomic="true"></output></form>
 <div class="trust"><a href="https://github.com/Trollmego/astra-autoroute#whats-new-in-11">New features</a><a href="https://github.com/Trollmego/astra-autoroute/blob/main/CHANGELOG.md">Changelog</a><a href="#clips">Short demos</a></div></section>
 <section id="install"><span class="tag">QUICK START</span><h2>Choose your computer</h2>
 <p><a href="#windows">Windows ↓</a> &nbsp; <a href="#macos">macOS ↓</a> &nbsp; <a href="https://github.com/Trollmego/astra-autoroute#other-installation-options">Linux and other options ↗</a></p></section>
@@ -93,16 +95,38 @@ video{margin:28px 0 10px}
 <footer><small>Independent community project by Trollmego · MIT</small><a href="https://github.com/Trollmego/astra-autoroute/issues/new/choose">Report a problem ↗</a></footer>
 </main><script src="route.js"></script><script>
 const id=x=>document.getElementById(x);
-function showRoute(){
+const form=id('previewForm'), requestField=id('request'), hint=id('hint');
+let previewCount=0;
+function showRoute(example=false){
+ const request=requestField.value.trim(), profile=id('mode').value;
+ let r;
  try{
- const r=preview(id('request').value,id('mode').value,id('eff').value);
- id('hint').textContent=r.level+' · '+r.confidence+' confidence\n'+r.reason+
- (r.keep.length?'\nKeep in mind: '+r.keep.join(' '):'');
- }catch(e){id('hint').textContent=e.message}
+  r=preview(request,profile,id('eff').value);
+ }catch(e){
+  hint.textContent=e.message;
+  requestField.setAttribute('aria-invalid','true');
+  requestField.setAttribute('aria-describedby','hint');
+  requestField.focus();
+  return;
+ }
+ requestField.removeAttribute('aria-invalid');
+ requestField.removeAttribute('aria-describedby');
+ const heading=document.createElement('strong');
+ heading.textContent=(example?'Example':'Preview '+(++previewCount))+' · '+profile+' · '+r.level;
+ const details=[r.confidence+' confidence. '+r.reason,'Your task: '+request];
+ if(r.keep.length) details.push('Keep in mind: '+r.keep.join(' '));
+ hint.replaceChildren(heading,details.join('\n'));
+ if(!example && hint.getBoundingClientRect().top>window.innerHeight-80)
+  hint.scrollIntoView({block:'start'});
 }
-id('previewForm').onsubmit=e=>{e.preventDefault();showRoute()};
-id('previewForm').oninput=showRoute;
-showRoute();
+form.onsubmit=e=>{e.preventDefault();showRoute()};
+form.oninput=()=>{
+ requestField.removeAttribute('aria-invalid');
+ requestField.removeAttribute('aria-describedby');
+ const note=requestField.value.trim()?'Select Preview task to see your changes.':'Add a request first.';
+ if(hint.textContent!==note) hint.textContent=note;
+};
+showRoute(true);
 document.querySelector('#verify').onclick=async function(){
  const message=document.querySelector('#status');
  this.disabled=true;
